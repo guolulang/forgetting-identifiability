@@ -1,0 +1,380 @@
+{
+  "ednet_pop": {
+    "frozen_selected": {
+      "R4a_tau_a": 0.25,
+      "R4b_tau_a": 0.5,
+      "R4b_tau_d": 0.5
+    },
+    "extended_grid": [
+      {
+        "tau_d": 0.0,
+        "train_suffix_log_loss": 0.4297697671444192
+      },
+      {
+        "tau_d": 0.25,
+        "train_suffix_log_loss": 0.42234331669141306
+      },
+      {
+        "tau_d": 0.5,
+        "train_suffix_log_loss": 0.4203888797387943
+      },
+      {
+        "tau_d": 1.0,
+        "train_suffix_log_loss": 0.4205169915579147
+      },
+      {
+        "tau_d": 1.5,
+        "train_suffix_log_loss": 0.42157201209295575
+      },
+      {
+        "tau_d": 2.0,
+        "train_suffix_log_loss": 0.4226362452482019
+      },
+      {
+        "tau_d": 3.0,
+        "train_suffix_log_loss": 0.4244600526993225
+      },
+      {
+        "tau_d": 4.0,
+        "train_suffix_log_loss": 0.425926050950708
+      }
+    ],
+    "best_tau_d_extended_train_only": 0.5,
+    "contrasts": {
+      "R4b_minus_R4a_same_tau_a_all": {
+        "n_learners": 2543,
+        "n_events": 65021,
+        "event_weighted": 0.004581119392341373,
+        "event_ci": [
+          0.0002933842543754774,
+          0.008556783409364452
+        ],
+        "learner_weighted": 0.0032323425061582057,
+        "learner_ci": [
+          0.0020038322053515297,
+          0.004343552378216034
+        ]
+      },
+      "prior_correct_rows": {
+        "n_learners": 1636,
+        "n_events": 36897,
+        "event_weighted": 0.0038055563648649736,
+        "event_ci": [
+          -0.0021431277269417445,
+          0.009593213929121996
+        ],
+        "learner_weighted": 0.005671770838342442,
+        "learner_ci": [
+          0.0023434729236571214,
+          0.008729921920412175
+        ]
+      },
+      "prior_incorrect_rows": {
+        "n_learners": 2305,
+        "n_events": 28124,
+        "event_weighted": 0.005598611535165888,
+        "event_ci": [
+          0.0009311414216953371,
+          0.009431625969053867
+        ],
+        "learner_weighted": 0.0031219009128358845,
+        "learner_ci": [
+          0.0023833189557403403,
+          0.003831062509501374
+        ]
+      },
+      "extended_tau_d_all": {
+        "n_learners": 2543,
+        "n_events": 65021,
+        "event_weighted": 0.004581119392341373,
+        "event_ci": [
+          0.00031600122899052104,
+          0.00872342298889898
+        ],
+        "learner_weighted": 0.0032323425061582057,
+        "learner_ci": [
+          0.0020979158018822005,
+          0.004349934765439466
+        ]
+      }
+    },
+    "split_half_slope_reliability": {
+      "min_1_prior_correct_per_half": {
+        "n_learners": 1570,
+        "pearson_r_halves": 0.6920827392133668,
+        "spearman_rho_halves": 0.49357451508658995,
+        "spearman_brown_full_length": 0.8180247019541249
+      },
+      "min_5_prior_correct_per_half": {
+        "n_learners": 658,
+        "pearson_r_halves": 0.7418401747273272,
+        "spearman_rho_halves": 0.5966033501518451,
+        "spearman_brown_full_length": 0.8517890280529982
+      },
+      "min_10_prior_correct_per_half": {
+        "n_learners": 429,
+        "pearson_r_halves": 0.7840391635745012,
+        "spearman_rho_halves": 0.6829529305730132,
+        "spearman_brown_full_length": 0.8789483768995298
+      },
+      "min_20_prior_correct_per_half": {
+        "n_learners": 253,
+        "pearson_r_halves": 0.8340522602060418,
+        "spearman_rho_halves": 0.7849406670016053,
+        "spearman_brown_full_length": 0.9095185325987847
+      }
+    }
+  },
+  "ednet": {
+    "frozen_selected": {
+      "R4a_tau_a": 0.25,
+      "R4b_tau_a": 0.5,
+      "R4b_tau_d": 0.5
+    },
+    "extended_grid": [
+      {
+        "tau_d": 0.0,
+        "train_suffix_log_loss": 0.4301786166879254
+      },
+      {
+        "tau_d": 0.25,
+        "train_suffix_log_loss": 0.424103540689697
+      },
+      {
+        "tau_d": 0.5,
+        "train_suffix_log_loss": 0.4226085354567185
+      },
+      {
+        "tau_d": 1.0,
+        "train_suffix_log_loss": 0.4232970207082273
+      },
+      {
+        "tau_d": 1.5,
+        "train_suffix_log_loss": 0.4246126635552339
+      },
+      {
+        "tau_d": 2.0,
+        "train_suffix_log_loss": 0.4258182826319398
+      },
+      {
+        "tau_d": 3.0,
+        "train_suffix_log_loss": 0.4277832879580582
+      },
+      {
+        "tau_d": 4.0,
+        "train_suffix_log_loss": 0.4292963790004902
+      }
+    ],
+    "best_tau_d_extended_train_only": 0.5,
+    "contrasts": {
+      "R4b_minus_R4a_same_tau_a_all": {
+        "n_learners": 901,
+        "n_events": 32142,
+        "event_weighted": 0.005624796265366935,
+        "event_ci": [
+          0.0021404047459335305,
+          0.0092176870293732
+        ],
+        "learner_weighted": 0.003927206594700175,
+        "learner_ci": [
+          0.0022209757252502605,
+          0.005642104827734776
+        ]
+      },
+      "prior_correct_rows": {
+        "n_learners": 585,
+        "n_events": 17989,
+        "event_weighted": 0.005758427846288382,
+        "event_ci": [
+          0.0006264622660933213,
+          0.011172826014257764
+        ],
+        "learner_weighted": 0.005720314162867787,
+        "learner_ci": [
+          -0.00016724306779401828,
+          0.012045462371889921
+        ]
+      },
+      "prior_incorrect_rows": {
+        "n_learners": 867,
+        "n_events": 14153,
+        "event_weighted": 0.00545494545570143,
+        "event_ci": [
+          0.002665635260022621,
+          0.008551927673297538
+        ],
+        "learner_weighted": 0.003469440074946019,
+        "learner_ci": [
+          0.0023910681011475774,
+          0.004568957612001729
+        ]
+      },
+      "extended_tau_d_all": {
+        "n_learners": 901,
+        "n_events": 32142,
+        "event_weighted": 0.005624796265366935,
+        "event_ci": [
+          0.002358238899424423,
+          0.009328569386349963
+        ],
+        "learner_weighted": 0.003927206594700175,
+        "learner_ci": [
+          0.0024163229594220638,
+          0.005573694271645187
+        ]
+      }
+    },
+    "split_half_slope_reliability": {
+      "min_1_prior_correct_per_half": {
+        "n_learners": 551,
+        "pearson_r_halves": 0.6343283886081978,
+        "spearman_rho_halves": 0.5214727086217656,
+        "spearman_brown_full_length": 0.7762557305247509
+      },
+      "min_5_prior_correct_per_half": {
+        "n_learners": 332,
+        "pearson_r_halves": 0.6634753144157298,
+        "spearman_rho_halves": 0.6079023368725986,
+        "spearman_brown_full_length": 0.7976978181353599
+      },
+      "min_10_prior_correct_per_half": {
+        "n_learners": 233,
+        "pearson_r_halves": 0.6904534781257704,
+        "spearman_rho_halves": 0.6498512463807713,
+        "spearman_brown_full_length": 0.8168855127457112
+      },
+      "min_20_prior_correct_per_half": {
+        "n_learners": 147,
+        "pearson_r_halves": 0.7208535592469258,
+        "spearman_rho_halves": 0.7189438529947336,
+        "spearman_brown_full_length": 0.8377860572428759
+      }
+    }
+  },
+  "assistments": {
+    "frozen_selected": {
+      "R4a_tau_a": 0.25,
+      "R4b_tau_a": 0.1,
+      "R4b_tau_d": 0.25
+    },
+    "extended_grid": [
+      {
+        "tau_d": 0.0,
+        "train_suffix_log_loss": 0.5424180925295722
+      },
+      {
+        "tau_d": 0.25,
+        "train_suffix_log_loss": 0.5417311161576949
+      },
+      {
+        "tau_d": 0.5,
+        "train_suffix_log_loss": 0.5433458740010149
+      },
+      {
+        "tau_d": 1.0,
+        "train_suffix_log_loss": 0.5495115486699416
+      },
+      {
+        "tau_d": 1.5,
+        "train_suffix_log_loss": 0.555354788003408
+      },
+      {
+        "tau_d": 2.0,
+        "train_suffix_log_loss": 0.5603017054898233
+      },
+      {
+        "tau_d": 3.0,
+        "train_suffix_log_loss": 0.5683583242128286
+      },
+      {
+        "tau_d": 4.0,
+        "train_suffix_log_loss": 0.5750091182865499
+      }
+    ],
+    "best_tau_d_extended_train_only": 0.25,
+    "contrasts": {
+      "R4b_minus_R4a_same_tau_a_all": {
+        "n_learners": 1164,
+        "n_events": 8636,
+        "event_weighted": 0.0038097283578264313,
+        "event_ci": [
+          0.0005072411920628051,
+          0.008538823648048652
+        ],
+        "learner_weighted": 0.000776661209563213,
+        "learner_ci": [
+          -2.078619929742649e-05,
+          0.0017343445561597939
+        ]
+      },
+      "prior_correct_rows": {
+        "n_learners": 1019,
+        "n_events": 5652,
+        "event_weighted": 0.006243951060629065,
+        "event_ci": [
+          0.0009016845509907566,
+          0.013712321922791718
+        ],
+        "learner_weighted": 0.0016548040779792539,
+        "learner_ci": [
+          9.160235433347865e-05,
+          0.003233112275342144
+        ]
+      },
+      "prior_incorrect_rows": {
+        "n_learners": 779,
+        "n_events": 2984,
+        "event_weighted": -0.0008009374317984016,
+        "event_ci": [
+          -0.002081881929197023,
+          7.408149779501032e-05
+        ],
+        "learner_weighted": -0.00018316339425234485,
+        "learner_ci": [
+          -0.0004862211679264245,
+          1.933746425049253e-05
+        ]
+      },
+      "extended_tau_d_all": {
+        "n_learners": 1164,
+        "n_events": 8636,
+        "event_weighted": 0.0038097283578264313,
+        "event_ci": [
+          0.00047734619513751717,
+          0.008751664914443822
+        ],
+        "learner_weighted": 0.000776661209563213,
+        "learner_ci": [
+          -3.968548178110332e-05,
+          0.00168648920485875
+        ]
+      }
+    },
+    "split_half_slope_reliability": {
+      "min_1_prior_correct_per_half": {
+        "n_learners": 969,
+        "pearson_r_halves": 0.3254989194565967,
+        "spearman_rho_halves": 0.18767200705028764,
+        "spearman_brown_full_length": 0.49113419057337093
+      },
+      "min_5_prior_correct_per_half": {
+        "n_learners": 395,
+        "pearson_r_halves": 0.36693725612552275,
+        "spearman_rho_halves": 0.22575572599346938,
+        "spearman_brown_full_length": 0.5368750533079739
+      },
+      "min_10_prior_correct_per_half": {
+        "n_learners": 175,
+        "pearson_r_halves": 0.4693766635685074,
+        "spearman_rho_halves": 0.3354702194357367,
+        "spearman_brown_full_length": 0.6388786145937365
+      },
+      "min_20_prior_correct_per_half": {
+        "n_learners": 48,
+        "pearson_r_halves": 0.5856592633946438,
+        "spearman_rho_halves": 0.43465045592705165,
+        "spearman_brown_full_length": 0.738694973018151
+      }
+    }
+  }
+}

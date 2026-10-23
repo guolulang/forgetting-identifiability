@@ -1,0 +1,151 @@
+{
+  "note": "EdNet random sample, test evaluation before the timestamp-parsing correction (analysis log, entry 16). Superseded; kept for transparency.",
+  "ednet_pop": {
+    "full_range": {
+      "n_learners": 3415,
+      "n_events": 72808,
+      "log_loss": {
+        "R0": 0.49549681930765305,
+        "R1": 0.495255478951684,
+        "R2": 0.4801967499343467,
+        "R3": 0.48003064606941426
+      },
+      "contrasts": {
+        "R3_minus_R1": {
+          "event_weighted": 0.015224832882269784,
+          "event_ci": [
+            0.010868488237504402,
+            0.019850399818324812
+          ],
+          "learner_weighted": 0.016274888812287544,
+          "learner_ci": [
+            0.013277139026196134,
+            0.019199533741870032
+          ]
+        }
+      },
+      "R3_minus_R1_share_from_prior_correct": 0.48298231710775624
+    },
+    "retention_scale": {
+      "n_learners": 2544,
+      "n_events": 56343,
+      "log_loss": {
+        "R0": 0.4810730581336399,
+        "R1": 0.4809813034558086,
+        "R2": 0.46263124123093685,
+        "R3": 0.46247594107040074
+      },
+      "contrasts": {
+        "R3_minus_R1": {
+          "event_weighted": 0.018505362385407915,
+          "event_ci": [
+            0.013674092453596848,
+            0.023106563010087976
+          ],
+          "learner_weighted": 0.023124336927044697,
+          "learner_ci": [
+            0.01928243431340635,
+            0.026717645151013294
+          ]
+        }
+      },
+      "R3_minus_R1_share_from_prior_correct": 0.6874070241101451,
+      "individual_and_item": {
+        "taus_from_validation": {
+          "learner": {
+            "R4a": [
+              0.5,
+              1.0,
+              0.0
+            ],
+            "R4b": [
+              0.5,
+              1.0,
+              0.25
+            ]
+          },
+          "item": {
+            "level_only": [
+              0.25,
+              0.5
+            ],
+            "with_slope": [
+              0.5,
+              1.0,
+              0.25
+            ]
+          }
+        },
+        "log_loss": {
+          "R3": 0.46247594107040074,
+          "learner_level": 0.4346083464145602,
+          "learner_slope": 0.4321811618605693,
+          "item_level": 0.42884116683216356,
+          "item_slope": 0.42824574882819183
+        },
+        "contrasts": {
+          "learner_level_gain": {
+            "event_weighted": 0.027867594655840527,
+            "event_ci": [
+              0.02189343705376995,
+              0.034004869313103946
+            ],
+            "learner_weighted": 0.01606067550231531,
+            "learner_ci": [
+              0.013188978829549381,
+              0.018953046414322116
+            ]
+          },
+          "who_slope_gain": {
+            "event_weighted": 0.002427184553990869,
+            "event_ci": [
+              0.0007283294304678801,
+              0.003943326347835601
+            ],
+            "learner_weighted": 0.0002984623461770713,
+            "learner_ci": [
+              0.00010643463004956079,
+              0.0005025121205185383
+            ]
+          },
+          "item_level_gain": {
+            "event_weighted": 0.0057671795823965935,
+            "event_ci": [
+              0.004553497332848368,
+              0.007078745911777268
+            ],
+            "learner_weighted": 0.009323760891352405,
+            "learner_ci": [
+              0.006800757472860707,
+              0.012004206135633948
+            ]
+          },
+          "what_slope_gain": {
+            "event_weighted": 0.000595418003971792,
+            "event_ci": [
+              -0.00020693666196653385,
+              0.0014071514256890044
+            ],
+            "learner_weighted": 0.004038982386514119,
+            "learner_ci": [
+              0.002722869279174919,
+              0.005398119486469128
+            ]
+          },
+          "what_minus_who": {
+            "event_weighted": -0.0018317665500190764,
+            "event_ci": [
+              -0.0035414775972343734,
+              0.0002220656164435603
+            ],
+            "learner_weighted": 0.003740520040337048,
+            "learner_ci": [
+              0.0024201639433310555,
+              0.005111609639394726
+            ]
+          }
+        }
+      }
+    }
+  }
+}

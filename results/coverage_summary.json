@@ -1,0 +1,18 @@
+{
+  "ASSISTments": {
+    "valid_learners": 46220,
+    "eligible_h180": 30271,
+    "candidate_h180": 8497,
+    "candidate_h180_rate": 0.2806976974662218,
+    "strict_matched_h180": 326,
+    "strict_matched_rate": 0.010769383238082653
+  },
+  "EdNet": {
+    "valid_learners": 784304,
+    "eligible_h180": 579932,
+    "candidate_h180": 110767,
+    "candidate_h180_rate": 0.19099997930791887,
+    "strict_matched_h180": 6410,
+    "strict_matched_rate": 0.011053020009242463
+  }
+}

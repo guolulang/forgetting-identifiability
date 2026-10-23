@@ -1,0 +1,28 @@
+{
+  "decisions": {
+    "assistments": {
+      "q4_minus_q1": -0.0047652130456015485,
+      "q4_minus_q1_ci": [
+        -0.01739651855023998,
+        0.005276484993564867
+      ],
+      "gradient_condition": false,
+      "q4_condition": false,
+      "classification": "not_supported"
+    },
+    "ednet": {
+      "q4_minus_q1": 0.006884670712762535,
+      "q4_minus_q1_ci": [
+        -0.01550853677954397,
+        0.037088460735791216
+      ],
+      "gradient_condition": false,
+      "q4_condition": false,
+      "classification": "not_supported"
+    }
+  },
+  "overall": "stop_individual_parameter_route",
+  "supported_datasets": [],
+  "config_sha256": "c320a0f387857e2fe91f72a126fc5e3c5047978133de004db29966d18042175a",
+  "script_sha256": "a1cfce4540615df504fd211c7e73405a6631c2596c09bf21c9c51cc19adb292a"
+}

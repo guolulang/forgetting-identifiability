@@ -1,0 +1,259 @@
+{
+  "assistments": {
+    "item_taus_selected": {
+      "level_only": [
+        0.25,
+        0.25
+      ],
+      "with_slope": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "learner_taus": {
+      "level": [
+        0.1,
+        0.25,
+        0.0
+      ],
+      "who": [
+        0.1,
+        0.25,
+        0.0
+      ]
+    },
+    "validation_log_loss": {
+      "W0": 0.5301884855556145,
+      "W_who": 0.5301884855556145,
+      "W_item_level": 0.5268396403646203,
+      "W_what": 0.5267775903614457
+    },
+    "contrasts": {
+      "who_gain": {
+        "event_weighted": 0.0,
+        "event_ci": [
+          0.0,
+          0.0
+        ],
+        "learner_weighted": 0.0,
+        "learner_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "what_gain": {
+        "event_weighted": 6.205000317454424e-05,
+        "event_ci": [
+          -0.00044843345945565335,
+          0.0005874165474714845
+        ],
+        "learner_weighted": 0.0009392770361288014,
+        "learner_ci": [
+          -0.00018801506173224186,
+          0.0023555531095752493
+        ]
+      },
+      "what_minus_who": {
+        "event_weighted": 6.205000317454424e-05,
+        "event_ci": [
+          -0.00044843345945565335,
+          0.0005874165474714845
+        ],
+        "learner_weighted": 0.0009392770361288014,
+        "learner_ci": [
+          -0.00018801506173224186,
+          0.0023555531095752493
+        ]
+      },
+      "item_level_gain": {
+        "event_weighted": 0.0033488451909943415,
+        "event_ci": [
+          0.0019109892580831515,
+          0.004906658507417099
+        ],
+        "learner_weighted": 0.0038670211094947167,
+        "learner_ci": [
+          0.0016307092130876772,
+          0.006108595761494797
+        ]
+      }
+    },
+    "what_slope_supported": false,
+    "what_exceeds_who": false,
+    "n_items_train": 18785
+  },
+  "duolingo": {
+    "item_taus_selected": {
+      "level_only": [
+        0.25,
+        0.0
+      ],
+      "with_slope": [
+        0.25,
+        0.0,
+        0.0
+      ]
+    },
+    "learner_taus": {
+      "level": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "who": [
+        0.25,
+        0.0,
+        0.0
+      ]
+    },
+    "validation_log_loss": {
+      "W0": 0.43351810257260953,
+      "W_who": 0.43351810257260953,
+      "W_item_level": 0.43253741053794864,
+      "W_what": 0.43253741053794864
+    },
+    "contrasts": {
+      "who_gain": {
+        "event_weighted": 0.0,
+        "event_ci": [
+          0.0,
+          0.0
+        ],
+        "learner_weighted": 0.0,
+        "learner_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "what_gain": {
+        "event_weighted": 0.0,
+        "event_ci": [
+          0.0,
+          0.0
+        ],
+        "learner_weighted": 0.0,
+        "learner_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "what_minus_who": {
+        "event_weighted": 0.0,
+        "event_ci": [
+          0.0,
+          0.0
+        ],
+        "learner_weighted": 0.0,
+        "learner_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "item_level_gain": {
+        "event_weighted": 0.0009806920346609386,
+        "event_ci": [
+          0.000611547819869343,
+          0.0013436406897778606
+        ],
+        "learner_weighted": 0.0014847043337180945,
+        "learner_ci": [
+          0.0006730596273360455,
+          0.002319667929930231
+        ]
+      }
+    },
+    "what_slope_supported": false,
+    "what_exceeds_who": false,
+    "n_items_train": 12083
+  },
+  "ednet_pop": {
+    "item_taus_selected": {
+      "level_only": [
+        0.25,
+        0.5
+      ],
+      "with_slope": [
+        0.25,
+        0.5,
+        0.25
+      ]
+    },
+    "learner_taus": {
+      "level": [
+        0.5,
+        1.0,
+        0.0
+      ],
+      "who": [
+        0.5,
+        1.0,
+        0.25
+      ]
+    },
+    "validation_log_loss": {
+      "W0": 0.4174616311773985,
+      "W_who": 0.41534117030528794,
+      "W_item_level": 0.41210950029037857,
+      "W_what": 0.41159901887973127
+    },
+    "contrasts": {
+      "who_gain": {
+        "event_weighted": 0.002120460872110552,
+        "event_ci": [
+          0.0012354962493292545,
+          0.003039309998153425
+        ],
+        "learner_weighted": 0.0001947878937615304,
+        "learner_ci": [
+          3.686992535965326e-05,
+          0.00038542906149308267
+        ]
+      },
+      "what_gain": {
+        "event_weighted": 0.0005104814106472485,
+        "event_ci": [
+          7.392891098226335e-05,
+          0.000986442272762267
+        ],
+        "learner_weighted": 0.0010267987603668645,
+        "learner_ci": [
+          0.00037839625950294065,
+          0.0016937389432424648
+        ]
+      },
+      "what_minus_who": {
+        "event_weighted": -0.0016099794614633032,
+        "event_ci": [
+          -0.0026437462366629442,
+          -0.0005625729710730344
+        ],
+        "learner_weighted": 0.0008320108666053344,
+        "learner_ci": [
+          0.00015369225575004135,
+          0.0015068896605337266
+        ]
+      },
+      "item_level_gain": {
+        "event_weighted": 0.005352130887019919,
+        "event_ci": [
+          0.004319073695914001,
+          0.006385732558900316
+        ],
+        "learner_weighted": 0.011808762557356205,
+        "learner_ci": [
+          0.009435301098490381,
+          0.014279775109741339
+        ]
+      }
+    },
+    "what_slope_supported": true,
+    "what_exceeds_who": false,
+    "n_items_train": 11919
+  },
+  "source_files": {
+    "assistments": "who_vs_what_decision_assistments.json",
+    "duolingo": "who_vs_what_decision_duolingo.json",
+    "ednet_pop": "who_vs_what_decision_ednet_pop.json"
+  }
+}

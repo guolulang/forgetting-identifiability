@@ -1,0 +1,53 @@
+{
+  "assistments": {
+    "n_learners": 1164,
+    "covariate_quartile_edges": [
+      4.0,
+      8.0,
+      22.0
+    ],
+    "slope_per_log1p_repeat": -0.0005613042547169441,
+    "slope_ci": [
+      -0.0016368276386349036,
+      0.00047803670154197457
+    ],
+    "slope_condition": false,
+    "top_quartile_condition": false,
+    "classification": "not_supported",
+    "check_event_weighted_total": -0.0008751128857861483
+  },
+  "ednet": {
+    "n_learners": 901,
+    "covariate_quartile_edges": [
+      4.0,
+      15.0,
+      54.0
+    ],
+    "slope_per_log1p_repeat": 0.009097604303124075,
+    "slope_ci": [
+      0.0059688878952544626,
+      0.012477100064195413
+    ],
+    "slope_condition": true,
+    "top_quartile_condition": true,
+    "classification": "supported",
+    "check_event_weighted_total": 0.017981317788221342
+  },
+  "ednet_pop": {
+    "n_learners": 2543,
+    "covariate_quartile_edges": [
+      4.0,
+      8.0,
+      30.0
+    ],
+    "slope_per_log1p_repeat": 0.0005806244717176234,
+    "slope_ci": [
+      -0.0016144625095679454,
+      0.0028407202406190413
+    ],
+    "slope_condition": false,
+    "top_quartile_condition": true,
+    "classification": "partial",
+    "check_event_weighted_total": 0.017755532479427127
+  }
+}

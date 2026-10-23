@@ -1,0 +1,208 @@
+{
+  "assistments": {
+    "taus_used": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "tau_d_substituted": true,
+    "min_5": {
+      "slope_d": {
+        "n_learners": 389,
+        "pearson": 0.04434308334706663,
+        "spearman": 0.054469970175055914,
+        "spearman_brown_pearson": 0.08492052861584394
+      },
+      "level_a": {
+        "n_learners": 563,
+        "pearson": 0.2610914345506094,
+        "spearman": 0.1049176515871542,
+        "spearman_brown_pearson": 0.4140721717670685
+      }
+    },
+    "min_10": {
+      "slope_d": {
+        "n_learners": 166,
+        "pearson": 0.09914116680548105,
+        "spearman": 0.13518505158357985,
+        "spearman_brown_pearson": 0.18039751362169917
+      },
+      "level_a": {
+        "n_learners": 330,
+        "pearson": 0.2825047743803077,
+        "spearman": 0.13560104483804425,
+        "spearman_brown_pearson": 0.440551614346716
+      }
+    },
+    "min_20": {
+      "slope_d": {
+        "n_learners": 45,
+        "pearson": 0.021309457525234488,
+        "spearman": 0.10909090909090909,
+        "spearman_brown_pearson": 0.04172967824437869
+      },
+      "level_a": {
+        "n_learners": 124,
+        "pearson": 0.33667620388390135,
+        "spearman": 0.1778630999213218,
+        "spearman_brown_pearson": 0.5037513242259287
+      }
+    }
+  },
+  "duolingo": {
+    "taus_used": [
+      0.25,
+      0.0,
+      0.5
+    ],
+    "tau_d_substituted": true,
+    "min_5": {
+      "slope_d": {
+        "n_learners": 2630,
+        "pearson": -0.009150600245199259,
+        "spearman": 0.026223958984762187,
+        "spearman_brown_pearson": -0.018470214035480468
+      },
+      "level_a": {
+        "n_learners": 3070,
+        "pearson": 0.16775478322781118,
+        "spearman": 0.16743068943861183,
+        "spearman_brown_pearson": 0.28731166103917344
+      }
+    },
+    "min_10": {
+      "slope_d": {
+        "n_learners": 1665,
+        "pearson": -0.009205454390291136,
+        "spearman": 0.018457252649442115,
+        "spearman_brown_pearson": -0.018581964204549273
+      },
+      "level_a": {
+        "n_learners": 2058,
+        "pearson": 0.16665478543471218,
+        "spearman": 0.15631714754408557,
+        "spearman_brown_pearson": 0.2856968273997423
+      }
+    },
+    "min_20": {
+      "slope_d": {
+        "n_learners": 788,
+        "pearson": -0.004393276237401973,
+        "spearman": 0.0026615405677365843,
+        "spearman_brown_pearson": -0.008825324563496113
+      },
+      "level_a": {
+        "n_learners": 1040,
+        "pearson": 0.15469560424852205,
+        "spearman": 0.12377633627477609,
+        "spearman_brown_pearson": 0.2679417912034024
+      }
+    }
+  },
+  "ednet": {
+    "taus_used": [
+      0.5,
+      1.0,
+      0.25
+    ],
+    "tau_d_substituted": false,
+    "min_5": {
+      "slope_d": {
+        "n_learners": 313,
+        "pearson": 0.3524312689127216,
+        "spearman": 0.09880477370455189,
+        "spearman_brown_pearson": 0.5211817813056873
+      },
+      "level_a": {
+        "n_learners": 547,
+        "pearson": 0.43123167018235276,
+        "spearman": 0.3582840050567135,
+        "spearman_brown_pearson": 0.6026021910588517
+      }
+    },
+    "min_10": {
+      "slope_d": {
+        "n_learners": 216,
+        "pearson": 0.3557047456450627,
+        "spearman": 0.12158634896819441,
+        "spearman_brown_pearson": 0.5247525271084207
+      },
+      "level_a": {
+        "n_learners": 419,
+        "pearson": 0.4564316073070793,
+        "spearman": 0.4012548185390793,
+        "spearman_brown_pearson": 0.6267806947021902
+      }
+    },
+    "min_20": {
+      "slope_d": {
+        "n_learners": 136,
+        "pearson": 0.40979040529602606,
+        "spearman": 0.24642431181718427,
+        "spearman_brown_pearson": 0.5813494030837566
+      },
+      "level_a": {
+        "n_learners": 271,
+        "pearson": 0.5034124653833036,
+        "spearman": 0.4671025974965632,
+        "spearman_brown_pearson": 0.669693084199559
+      }
+    }
+  },
+  "ednet_pop": {
+    "taus_used": [
+      0.5,
+      1.0,
+      0.25
+    ],
+    "tau_d_substituted": false,
+    "min_5": {
+      "slope_d": {
+        "n_learners": 600,
+        "pearson": 0.3440112181999839,
+        "spearman": 0.14347823188397743,
+        "spearman_brown_pearson": 0.5119171827460094
+      },
+      "level_a": {
+        "n_learners": 1183,
+        "pearson": 0.5267854486415381,
+        "spearman": 0.4593498311528379,
+        "spearman_brown_pearson": 0.6900582516164888
+      }
+    },
+    "min_10": {
+      "slope_d": {
+        "n_learners": 388,
+        "pearson": 0.34485952785765894,
+        "spearman": 0.21543004016183065,
+        "spearman_brown_pearson": 0.5128558347012122
+      },
+      "level_a": {
+        "n_learners": 814,
+        "pearson": 0.5545102754907405,
+        "spearman": 0.49890752859081927,
+        "spearman_brown_pearson": 0.7134211773745762
+      }
+    },
+    "min_20": {
+      "slope_d": {
+        "n_learners": 238,
+        "pearson": 0.374826160340062,
+        "spearman": 0.29540211826481566,
+        "spearman_brown_pearson": 0.5452706257020147
+      },
+      "level_a": {
+        "n_learners": 526,
+        "pearson": 0.6001260634011754,
+        "spearman": 0.5611854377467901,
+        "spearman_brown_pearson": 0.7500984792730232
+      }
+    }
+  },
+  "source_files": {
+    "assistments": "temporal_reliability_assistments_duolingo.json",
+    "duolingo": "temporal_reliability_assistments_duolingo.json",
+    "ednet": "temporal_reliability_ednet.json",
+    "ednet_pop": "temporal_reliability_ednet_pop.json"
+  }
+}

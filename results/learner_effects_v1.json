@@ -1,0 +1,184 @@
+{
+  "ednet_pop": {
+    "r3_reproduction_max_abs_diff": 1.6653345369377348e-16,
+    "selected": {
+      "R4a_tau_a": 0.25,
+      "R4b_tau_a": 0.5,
+      "R4b_tau_d": 0.5
+    },
+    "validation_log_loss": {
+      "R3": 0.43761458618572985,
+      "R4a": 0.4330935683897399,
+      "R4b": 0.4292208163236263
+    },
+    "contrasts": {
+      "R4b_minus_R4a": {
+        "n_learners": 2543,
+        "n_events": 65021,
+        "event_weighted": 0.0038727520661135254,
+        "event_ci": [
+          -0.000441591333618622,
+          0.007887697466924498
+        ],
+        "learner_weighted": 0.0028116147835101574,
+        "learner_ci": [
+          0.0008561453426248902,
+          0.00460944992371342
+        ]
+      },
+      "R4a_minus_R3": {
+        "n_learners": 2543,
+        "n_events": 65021,
+        "event_weighted": 0.004521017795989934,
+        "event_ci": [
+          0.002068945951847438,
+          0.006944371676379132
+        ],
+        "learner_weighted": 0.0026365022532443614,
+        "learner_ci": [
+          0.0017926141054074828,
+          0.003454342187199855
+        ]
+      },
+      "R4b_minus_R3": {
+        "n_learners": 2543,
+        "n_events": 65021,
+        "event_weighted": 0.008393769862103459,
+        "event_ci": [
+          0.002815913652396399,
+          0.013589139152060548
+        ],
+        "learner_weighted": 0.005448117036754519,
+        "learner_ci": [
+          0.0030580589869939412,
+          0.007959571471377625
+        ]
+      }
+    },
+    "classification": "partial",
+    "validation_slope_sd_among_learners_with_prefix": 0.3332284895874346
+  },
+  "assistments": {
+    "r3_reproduction_max_abs_diff": 1.6653345369377348e-16,
+    "selected": {
+      "R4a_tau_a": 0.25,
+      "R4b_tau_a": 0.1,
+      "R4b_tau_d": 0.25
+    },
+    "validation_log_loss": {
+      "R3": 0.540557500726393,
+      "R4a": 0.5302587001250229,
+      "R4b": 0.5288140478786323
+    },
+    "contrasts": {
+      "R4b_minus_R4a": {
+        "n_learners": 1164,
+        "n_events": 8636,
+        "event_weighted": 0.0014446522463905601,
+        "event_ci": [
+          -0.00011155708662097049,
+          0.0030148058862745834
+        ],
+        "learner_weighted": 0.000606567220020614,
+        "learner_ci": [
+          -0.000394069709173821,
+          0.001750337042049976
+        ]
+      },
+      "R4a_minus_R3": {
+        "n_learners": 1164,
+        "n_events": 8636,
+        "event_weighted": 0.010298800601370141,
+        "event_ci": [
+          -0.0005217465134665745,
+          0.026404878289250856
+        ],
+        "learner_weighted": 0.0005395542860781161,
+        "learner_ci": [
+          -0.0005180896725089113,
+          0.0016689024118115576
+        ]
+      },
+      "R4b_minus_R3": {
+        "n_learners": 1164,
+        "n_events": 8636,
+        "event_weighted": 0.0117434528477607,
+        "event_ci": [
+          0.0008338515548100966,
+          0.029690711347868468
+        ],
+        "learner_weighted": 0.0011461215060987304,
+        "learner_ci": [
+          0.00019687722312532996,
+          0.002217335722443779
+        ]
+      }
+    },
+    "classification": "not_supported",
+    "validation_slope_sd_among_learners_with_prefix": 0.08101015593937375
+  },
+  "ednet": {
+    "r3_reproduction_max_abs_diff": 1.6653345369377348e-16,
+    "selected": {
+      "R4a_tau_a": 0.25,
+      "R4b_tau_a": 0.5,
+      "R4b_tau_d": 0.5
+    },
+    "validation_log_loss": {
+      "R3": 0.44980460351010787,
+      "R4a": 0.4448947558847085,
+      "R4b": 0.44067657574780744
+    },
+    "contrasts": {
+      "R4b_minus_R4a": {
+        "n_learners": 901,
+        "n_events": 32142,
+        "event_weighted": 0.004218180136901,
+        "event_ci": [
+          0.0008528128780762491,
+          0.007828115155615755
+        ],
+        "learner_weighted": 0.0035009981121384643,
+        "learner_ci": [
+          0.0008075221428267402,
+          0.00613862719752637
+        ]
+      },
+      "R4a_minus_R3": {
+        "n_learners": 901,
+        "n_events": 32142,
+        "event_weighted": 0.004909847625399384,
+        "event_ci": [
+          0.00017880880770406715,
+          0.00969272510420526
+        ],
+        "learner_weighted": 0.002637999009621514,
+        "learner_ci": [
+          0.0012723965079882637,
+          0.003975436378880743
+        ]
+      },
+      "R4b_minus_R3": {
+        "n_learners": 901,
+        "n_events": 32142,
+        "event_weighted": 0.009128027762300381,
+        "event_ci": [
+          0.002591928768102842,
+          0.01529942467885129
+        ],
+        "learner_weighted": 0.006138997121759979,
+        "learner_ci": [
+          0.0023039308924280694,
+          0.010016364945229275
+        ]
+      }
+    },
+    "classification": "supported",
+    "validation_slope_sd_among_learners_with_prefix": 0.3733029563248581
+  },
+  "source_files": {
+    "ednet_pop": "individual_parameter_decision_ednet_pop.json",
+    "assistments": "individual_parameter_decision.json",
+    "ednet": "individual_parameter_decision.json"
+  }
+}

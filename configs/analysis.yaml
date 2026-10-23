@@ -1,0 +1,212 @@
+experiment:
+  name: forgetting_identifiability
+  seed: 20261011
+  frozen_at: "2026-10-11, before any EdNet Task R outcome was fitted or inspected (see docs/analysis_log.md)"
+
+datasets:
+  assistments:
+    input: outputs/events/assistments_repeat_events.csv.gz
+    namespace: assistments
+    population_note: "full ASSISTments 2012-13 population (46,220 valid learners)"
+    status: "validation results were inspected before this configuration was frozen; the weighting rule is post hoc for this dataset"
+  ednet:
+    input: outputs/events/ednet_legacy_repeat_events.csv.gz
+    namespace: ednet
+    population_note: "legacy 10,197-learner cohort (>=50 interactions); activity-filtered, not population coverage"
+    status: "not yet fitted when this file was frozen"
+  ednet_pop:
+    input: outputs/events/ednet_sample_repeat_events.csv.gz
+    namespace: ednet_pop
+    population_note: "12.5% hash-random sample of all KT1 learner files; no activity filter"
+    status: "added 2026-10-12 before any ednet_pop outcome was computed; analysed with the already-fixed Task R (full range and >=1 day) and opportunity-gradient v2 rules"
+  duolingo:
+    input: outputs/events/duolingo_repeat_events.csv.gz
+    namespace: duolingo
+    population_note: "Duolingo HLR public traces (Settles & Meeder 2016; CC BY-NC 4.0), all 115k learners, ~12-day release window; spaced-repetition-designed positive-control setting"
+    mapping: "outcome = 1[session_correct == session_seen]; repeat = lexeme seen earlier by the learner inside the window; prior_correct = outcome of that earlier session; same-item gap = timestamp difference; adjacent gap = time since learner's previous session; exposure_index = history_seen + 1"
+    limitation: "retention-scale gaps are limited to about 1-12 days by the release window"
+    status: "added 2026-10-12 before any Duolingo outcome was modelled; analysed with the already-fixed Task R (full range, >=1 day), individual_parameter_test_v2 and wp3 rules"
+
+data:
+  primary_gap_window_days: 180.0
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  prefix_fraction: 0.70
+  difficulty_folds: 5
+  difficulty_prior_mean: 0.50
+  difficulty_prior_weight: 10.0
+  learner_history_prior_mean: 0.50
+  learner_history_prior_weight: 2.0
+
+model:
+  estimator: logistic_regression
+  regularization_c: 1.0
+  max_iter: 500
+  tolerance: 0.000001
+
+evaluation:
+  split: validation
+  phase: suffix
+  bootstrap_unit: learner
+  bootstrap_draws: 2000
+  primary_contrast: R3_minus_R1
+  secondary_contrasts: [R2_minus_R0, R1_minus_R0]
+  co_primary_aggregations:
+    - event_weighted
+    - learner_weighted
+  sensitivity:
+    volume_cap_rule: "exclude evaluation learners whose suffix event count exceeds the 99.5th percentile of evaluation learners' suffix event counts (computed from counts only, never from outcomes)"
+    volume_cap_quantile: 0.995
+  decision_rule_per_dataset:
+    supported: "R3_minus_R1 95% CI lower bound > 0 under BOTH co-primary aggregations"
+    partial: "lower bound > 0 under exactly one co-primary aggregation"
+    not_supported: "lower bound > 0 under neither"
+  decision_rule_across_datasets:
+    continue_method_route: "supported in both datasets with the same sign of the same-item gap coefficient (prior-correct branch)"
+    intermediate: "supported or partial in exactly one dataset, or partial in both"
+    stop_individual_parameter_route: "not_supported in both datasets"
+  test_policy: "locked test rows are written to a separate file and never read by the fitting script"
+
+# Added 2026-10-11 after the retention-scale Task R; frozen before running.
+opportunity_gradient_test:
+  question: "Does the retention-scale R3-R1 gain increase with accumulated retention-scale repeat opportunities?"
+  predictions: "outputs/<dataset>/fit_min_gap_1d/<dataset>_validation_suffix_predictions.csv.gz"
+  covariate: "count of the learner's same-item repeats with gap >= 1 day at strictly earlier timestamps (all phases, any item); outcomes never used"
+  bin_edges_from: "quartiles of the covariate over evaluation events, computed from the covariate only"
+  bin_edges:
+    assistments: [0, 22, 44, 87]
+    ednet: [0, 130, 412, 1321]
+  statistic: "event-weighted mean R1-minus-R3 log loss within each bin; learner-cluster bootstrap, 2000 draws"
+  decision_rule_per_dataset:
+    supported: "Q4-minus-Q1 gain 95% CI lower > 0 AND Q4 gain 95% CI lower > 0"
+    partial: "exactly one of the two conditions holds"
+    not_supported: "neither holds"
+  decision_rule_across_datasets:
+    proceed_to_wp3: "supported in at least one dataset; WP3 claims restricted to supported datasets"
+    stop_individual_parameter_route: "not_supported in both datasets"
+  known_confound: "in EdNet, opportunity count also tracks platform-scheduled review; a gradient cannot separate learner forgetting from scheduling"
+
+# v2, added 2026-10-12 AFTER seeing v1 results. Reason: v1 binned EVENTS, so
+# high-volume learners filled the top bin (EdNet Q4 = 10 learners), giving very
+# low power for a learner-level question. v1 is kept and reported unchanged.
+opportunity_gradient_test_v2:
+  unit: learner
+  population: "validation learners with >= 1 retention-scale (gap >= 1 day) suffix event; predictions from fit_min_gap_1d"
+  covariate: "number of the learner's same-item repeats with gap >= 1 day timed strictly before the learner's first suffix event; outcomes never used"
+  learner_gain: "mean over the learner's evaluation events of R1 log loss minus R3 log loss"
+  bins: "learner quartiles of the covariate (equal numbers of learners), computed from the covariate only"
+  slope: "OLS of learner_gain on log1p(covariate), equal learner weights"
+  bootstrap: "resample learners, 2000 draws"
+  decision_rule_per_dataset:
+    supported: "slope 95% CI lower > 0 AND top-quartile learner gain 95% CI lower > 0"
+    partial: "exactly one holds"
+    not_supported: "neither holds"
+  secondary: "event-weighted mean gain per learner quartile, reported descriptively"
+
+# Added 2026-10-12, frozen before running. Tests individual (learner-specific)
+# delay sensitivity beyond the population delay coefficients of R3.
+individual_parameter_test:
+  scope: "retention-scale targets only (same-item gap >= 1 day), as in fit_min_gap_1d"
+  base: "R3 refitted on training learners with the frozen feature set; its logit is a fixed offset"
+  delay_covariate: "x = (log1p(gap) - mean over training prior-correct targets) * prior_correct; zero for prior-incorrect targets"
+  models:
+    R4a: "offset + a_i (learner intercept)"
+    R4b: "offset + a_i + d_i * x (learner intercept + learner delay slope)"
+  estimation: "per-learner MAP with independent Gaussian priors a_i ~ N(0, tau_a^2), d_i ~ N(0, tau_d^2), Newton iterations; uses only the learner's prefix targets; learners without prefix targets get a_i = d_i = 0"
+  tuning: "choose tau_a for R4a, and (tau_a, tau_d) for R4b, by mean log loss on TRAINING learners' suffix targets (prefix used for estimation); validation never used for tuning"
+  tau_a_grid: [0.0, 0.1, 0.25, 0.5, 1.0]
+  tau_d_grid: [0.0, 0.05, 0.1, 0.25, 0.5, 1.0]
+  datasets: [ednet_pop, assistments, ednet]
+  primary_contrast: "R4b minus R4a on validation suffix targets"
+  secondary_contrasts: ["R4a minus R3", "R4b minus R3"]
+  decision_rule_per_dataset:
+    supported: "R4b-R4a 95% CI lower > 0 under BOTH event- and learner-weighted aggregation"
+    partial: "exactly one aggregation"
+    not_supported: "neither (including the case where tuning selects tau_d = 0, which makes R4b identical to R4a)"
+  interpretation_limits: "even if supported, d_i is a delay sensitivity under this link and these controls, not a validated forgetting rate; scheduling confounds remain"
+
+# v2, added 2026-10-12 AFTER R4 diagnostics. Reason: in R4 the slope covariate
+# was centred on the global mean, so d_i also absorbed a learner-specific
+# prior-correct level shift (learners with habitually long/short gaps). In
+# EdNet, more than half of the R4b-R4a gain appeared on prior-INCORRECT rows,
+# where the slope is zero by construction. R4 results are kept and reported.
+individual_parameter_test_v2:
+  models:
+    R4a: "offset + a_i + c_i * prior_correct"
+    R4b: "R4a + d_i * x_within"
+  x_within: "(log1p(gap) - learner mean of log1p(gap) over the learner's PREFIX prior-correct targets) * prior_correct; learners without prefix prior-correct targets get x_within = 0"
+  priors: "independent Gaussian: a_i ~ N(0, tau_a^2), c_i ~ N(0, tau_c^2), d_i ~ N(0, tau_d^2)"
+  tuning: "training learners' suffix log loss only"
+  tau_a_grid: [0.1, 0.25, 0.5]
+  tau_c_grid: [0.0, 0.25, 0.5, 1.0]
+  tau_d_grid: [0.0, 0.25, 0.5, 1.0, 2.0]
+  primary_contrast: "R4b minus R4a (validation suffix), same decision rule as individual_parameter_test"
+  diagnostics: ["contrast split by prior correctness (prior-incorrect gain should be ~0 if d_i is a delay slope)", "split-half reliability of d_i (odd/even prefix targets), by minimum prior-correct targets per half", "within-learner SD of log1p(gap) among prefix prior-correct targets, reported with reliability"]
+
+# WP3, added 2026-10-12, frozen before running.
+wp3_recovery_simulation:
+  question: "Under the real schedules, could the R4 v2 procedure detect and recover learner-specific delay slopes of known size?"
+  datasets: [ednet_pop, assistments]
+  scope: "retention-scale rows (gap >= 1 day); train and validation learners; real learner/item/gap/prior-correct/phase structure kept"
+  generative_model: "logit p = R3 offset (real-data fit, treated as known) + a_i + c_i*prior_correct + d_i*x_within"
+  true_level_sd:
+    ednet_pop: {a: 0.5, c: 1.0}
+    assistments: {a: 0.1, c: 0.25}
+  level_sd_source: "tau selected for R4a in individual_parameter_test_v2"
+  sigma_d_grid: [0.0, 0.1, 0.25, 0.5, 1.0]
+  replicates: 5
+  estimation: "R4 v2 procedure; tau_a, tau_c fixed at the true level SDs; tau_d tuned on TRAINING learners' suffix over [0, 0.1, 0.25, 0.5, 1.0, 2.0]"
+  optimism: "the population component is the true offset (no refit) and tau_a/tau_c are oracle values, so results are an upper bound on recoverability"
+  limitation: "outcomes are simulated conditional on the real covariates, including prior correctness and prequential features; feedback from simulated outcomes into later covariates is not modelled"
+  metrics:
+    detection: "tuned tau_d > 0 AND learner-weighted R4b-R4a gain 95% CI lower > 0 (learner-cluster bootstrap, 1000 draws) on validation suffix"
+    recovery: "Spearman(estimated d_i from prefix, true d_i) among validation learners with >= 5 / 10 / 20 prefix prior-correct targets"
+    calibration: "simulated split-half Spearman of d_i (odd/even prefix, min 10 prior-correct per half) compared with the observed value (ednet_pop: 0.349)"
+  interpretation_rules:
+    detectable_threshold: "smallest sigma_d with detection in >= 4 of 5 replicates"
+    usable_for_ranking: "median recovery Spearman >= 0.5 at min 10 prefix prior-correct targets"
+    small_true_differences: "if the detectable threshold is <= 0.25 and real data showed negligible gain, report individual slope SD as plausibly below the threshold"
+    identifiability_boundary: "if no sigma_d up to 1.0 is detectable or usable, report that real schedules cannot identify individual delay slopes"
+  scale_reference: "report the unstandardised population slope of R3 on log1p(gap) for prior-correct targets for comparison with sigma_d"
+
+# Added 2026-10-12, frozen before running. "What vs who" (cf. van der Velde et al., 2024, UMUAI).
+who_vs_what_test:
+  scope: "retention-scale rows (gap >= 1 day)"
+  base: "R3 offset + learner level effects (a_i, c_i) estimated on the learner's prefix with the R4a taus selected in individual_parameter_test_v2"
+  learner_slope: "d_i on learner-centred log gap (prior-correct rows), tau_d as selected in individual_parameter_test_v2 (who)"
+  item_level: "b_j + g_j*prior_correct, estimated on TRAINING learners' rows with offset = R3 logit"
+  item_slope: "e_j on item-centred log gap (prior-correct rows; centre = item mean over training prior-correct rows), estimated jointly with item level on training rows (what)"
+  item_tuning: "split training learners in two halves by hash; estimate item effects on half A, choose (tau_b, tau_g, tau_e) by log loss on half B; final item effects re-estimated on all training rows"
+  tau_b_grid: [0.0, 0.25, 0.5, 1.0]
+  tau_g_grid: [0.0, 0.25, 0.5, 1.0]
+  tau_e_grid: [0.0, 0.25, 0.5, 1.0]
+  models_on_validation_suffix:
+    W0: "base"
+    W_who: "base + learner slope"
+    W_item_level: "base + item level"
+    W_what: "base + item level + item slope"
+  contrasts:
+    who_gain: "W0 minus W_who"
+    what_gain: "W_item_level minus W_what"
+    what_minus_who: "what_gain minus who_gain (paired, learner-cluster bootstrap)"
+  decision_rule_per_dataset:
+    what_slope_supported: "what_gain 95% CI lower > 0 under both aggregations"
+    what_exceeds_who: "what_minus_who 95% CI lower > 0 under both aggregations"
+  datasets: [ednet_pop, assistments, duolingo]
+
+designed_variation_simulation:
+  question: "If an adaptive system assigned part of its reviews to contrasting delays, could learner-specific delay slopes be recovered, and what share of reviews would be needed?"
+  registered: "2026-10-23, after the main results, before running; post hoc with respect to the study plan"
+  dataset: ednet_pop
+  scope: "same rows, learners, generative model, estimation, and metrics as wp3_recovery_simulation"
+  design: "for each design share f, a random share f of the prior-correct retention-scale targets (prefix and suffix) receive a new same-item gap of 1 or 30 days with equal probability; all other rows keep their real gaps"
+  design_shares: [0.25, 0.5, 1.0]
+  short_long_days: [1, 30]
+  reference: "f = 0 is the real schedule, taken from wp3_recovery_simulation"
+  population_effect: "the R3 offset is recomputed with the new gaps, so the population delay effect acts on the assigned delays"
+  sigma_d_grid: [0.0, 0.25, 0.5]
+  replicates: 5
+  decision_rule:
+    sufficient_design: "median rank recovery (learners with >= 10 prior-correct prefix targets) >= 0.5 at sigma_d = 0.5, and detection in at most 1 of 5 replicates at sigma_d = 0"
+  limitation: "only the timing of existing reviews is changed; the number of reviews per learner, their order, and later covariates are kept, and learners' responses to the changed schedule are not modelled"

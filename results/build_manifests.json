@@ -1,0 +1,400 @@
+{
+  "assistments_build_manifest": {
+    "dataset": "assistments",
+    "dataset_end_s": 1377993597.0,
+    "counts": {
+      "main_problem_rows": 5819737,
+      "invalid_rows": 77233,
+      "valid_learners": 46220,
+      "repeat_rows": 222996,
+      "positive_repeat_rows": 222718
+    },
+    "elapsed_seconds": 1265.0
+  },
+  "duolingo_build_manifest": {
+    "status": "duolingo_hlr_converted_to_e0_repeat_format",
+    "source": {
+      "file": "settles.acl16.learning_traces.13m.csv.gz",
+      "md5_verified": "0a1cae5eb7ad4b0bd9c0de91d74fcced",
+      "license": "CC BY-NC 4.0; cite Settles & Meeder (2016)"
+    },
+    "counts": {
+      "input_rows": 12854226,
+      "invalid_rows": 0,
+      "learners": 115222,
+      "lexemes": 19279,
+      "repeat_rows": 6992597,
+      "positive_repeat_rows": 6992475,
+      "repeat_rows_gap_ge_1_day": 1591820,
+      "share_gap_equals_delta": 0.8801532535050998
+    },
+    "elapsed_seconds": 619.1
+  },
+  "ednet_legacy_build_manifest": {
+    "dataset": "ednet",
+    "cohort": "legacy",
+    "fraction": null,
+    "coverage_only": false,
+    "dataset_end_ms": 1575306096437,
+    "learners_with_valid_events": 10197,
+    "counts": {
+      "files_selected": 47000,
+      "raw_rows": 5872931,
+      "valid_rows": 5871510,
+      "invalid_rows": 1421,
+      "repeat_rows": 951408
+    },
+    "elapsed_seconds": 1644.4
+  },
+  "ednet_population_build_manifest": {
+    "dataset": "ednet",
+    "cohort": "population",
+    "fraction": null,
+    "coverage_only": true,
+    "dataset_end_ms": 1575306096437,
+    "learners_with_valid_events": 784304,
+    "counts": {
+      "files_selected": 784309,
+      "raw_rows": 95293926,
+      "valid_rows": 95266280,
+      "invalid_rows": 27646
+    },
+    "elapsed_seconds": 3304.3
+  },
+  "ednet_sample_build_manifest": {
+    "dataset": "ednet",
+    "cohort": "sample",
+    "fraction": 0.125,
+    "coverage_only": false,
+    "dataset_end_ms": 1575306096437,
+    "learners_with_valid_events": 97955,
+    "counts": {
+      "files_selected": 97955,
+      "raw_rows": 12121261,
+      "invalid_rows": 3370,
+      "valid_rows": 12117891,
+      "repeat_rows": 1968708
+    },
+    "elapsed_seconds": 1638.9
+  },
+  "ednet_pop_task_r_prep_manifest": {
+    "status": "development_test_labels_not_scored",
+    "dataset": "ednet_pop",
+    "population_note": "12.5% hash-random sample of all KT1 learner files; no activity filter",
+    "input": {
+      "path": "ednet_sample_repeat_events.csv.gz",
+      "sha256": "591f6df6257fe2109790d07a85000a1af1bb696d0e1eb22c29e33b8fa39ebd46",
+      "bytes": 116955223
+    },
+    "shared_code": {
+      "path": "common.py",
+      "sha256": "39ed3856a2084fd56b507f739e405de58835671d0591d8fcd46015cac2f11a6f"
+    },
+    "script_sha256": "a053c4583b44e270f2d20206cef72f73c4a0cc7c2221d87216b3b950db3565eb",
+    "config_sha256": "c320a0f387857e2fe91f72a126fc5e3c5047978133de004db29966d18042175a",
+    "counts": {
+      "input_rows": 1968708,
+      "excluded_outside_primary_definition": 104114,
+      "primary_rows": 1864594,
+      "output_rows": 1864594,
+      "output_learners": 24050,
+      "learner_split_overlap": 0
+    },
+    "summary": [
+      {
+        "outer_split": "test",
+        "phase": "prefix",
+        "n_events": 181920,
+        "n_learners": 3621,
+        "outcome_rate": 0.7240985048372911,
+        "unseen_item_rate": 0.00838830255057168
+      },
+      {
+        "outer_split": "test",
+        "phase": "suffix",
+        "n_events": 76533,
+        "n_learners": 3420,
+        "outcome_rate": 0.7137835966184521,
+        "unseen_item_rate": 0.00619340676570891
+      },
+      {
+        "outer_split": "train",
+        "phase": "prefix",
+        "n_events": 942011,
+        "n_learners": 16780,
+        "outcome_rate": 0.7277823719680556,
+        "unseen_item_rate": 0.01557518967400593
+      },
+      {
+        "outer_split": "train",
+        "phase": "suffix",
+        "n_events": 396827,
+        "n_learners": 15885,
+        "outcome_rate": 0.7193915736580424,
+        "unseen_item_rate": 0.010876276059844718
+      },
+      {
+        "outer_split": "validation",
+        "phase": "prefix",
+        "n_events": 188172,
+        "n_learners": 3649,
+        "outcome_rate": 0.7368471398507748,
+        "unseen_item_rate": 0.01262674574325617
+      },
+      {
+        "outer_split": "validation",
+        "phase": "suffix",
+        "n_events": 79131,
+        "n_learners": 3454,
+        "outcome_rate": 0.7293475376274785,
+        "unseen_item_rate": 0.02045974396886176
+      }
+    ],
+    "output_hashes": {
+      "ednet_pop_task_r_dev_events.csv.gz": "b39f8f723a655b6bb72f55079631f0b877905f4b7ecf931b15ef54920d51f911",
+      "ednet_pop_task_r_test_locked.csv.gz": "5d5d869c85949e8c988c8a1603fc7cfe0b028d978f7076dc9de834eddfbd0379",
+      "ednet_pop_task_r_split_summary.csv": "5991a9f56bfda9e264f45dd0d3dea4322c475cdc7af956f7536297ce05479c98"
+    },
+    "elapsed_seconds": 805.504
+  },
+  "ednet_task_r_prep_manifest": {
+    "status": "development_test_labels_not_scored",
+    "dataset": "ednet",
+    "population_note": "legacy 10,197-learner cohort (>=50 interactions); activity-filtered, not population coverage",
+    "input": {
+      "path": "ednet_legacy_repeat_events.csv.gz",
+      "sha256": "158195e0121bfaa8795bc4af6ffe1bdf0d5add1eaca0451b298378c4fd6c97f1",
+      "bytes": 56628881
+    },
+    "shared_code": {
+      "path": "common.py",
+      "sha256": "39ed3856a2084fd56b507f739e405de58835671d0591d8fcd46015cac2f11a6f"
+    },
+    "script_sha256": "a053c4583b44e270f2d20206cef72f73c4a0cc7c2221d87216b3b950db3565eb",
+    "config_sha256": "c320a0f387857e2fe91f72a126fc5e3c5047978133de004db29966d18042175a",
+    "counts": {
+      "input_rows": 951408,
+      "excluded_outside_primary_definition": 52473,
+      "primary_rows": 898935,
+      "output_rows": 898935,
+      "output_learners": 8031,
+      "learner_split_overlap": 0
+    },
+    "summary": [
+      {
+        "outer_split": "test",
+        "phase": "prefix",
+        "n_events": 90296,
+        "n_learners": 1235,
+        "outcome_rate": 0.730431026845043,
+        "unseen_item_rate": 0.011927438646230176
+      },
+      {
+        "outer_split": "test",
+        "phase": "suffix",
+        "n_events": 38114,
+        "n_learners": 1190,
+        "outcome_rate": 0.7165870808626751,
+        "unseen_item_rate": 0.01044235713910899
+      },
+      {
+        "outer_split": "train",
+        "phase": "prefix",
+        "n_events": 446968,
+        "n_learners": 5575,
+        "outcome_rate": 0.7307995203236026,
+        "unseen_item_rate": 0.029512179842852284
+      },
+      {
+        "outer_split": "train",
+        "phase": "suffix",
+        "n_events": 188951,
+        "n_learners": 5388,
+        "outcome_rate": 0.7207159528131633,
+        "unseen_item_rate": 0.026573026869400003
+      },
+      {
+        "outer_split": "validation",
+        "phase": "prefix",
+        "n_events": 94616,
+        "n_learners": 1221,
+        "outcome_rate": 0.7325188128857698,
+        "unseen_item_rate": 0.021729939967870128
+      },
+      {
+        "outer_split": "validation",
+        "phase": "suffix",
+        "n_events": 39990,
+        "n_learners": 1179,
+        "outcome_rate": 0.721530382595649,
+        "unseen_item_rate": 0.01625406351587897
+      }
+    ],
+    "output_hashes": {
+      "ednet_task_r_dev_events.csv.gz": "27a26cfdc22b0d5c758b5a08d2321614493bf89cdb69b0de3ca15c841f3f4365",
+      "ednet_task_r_test_locked.csv.gz": "5d5acd1811288d5b39465f608bf974bea7ae54622fb113d47c3503885b9a23c8",
+      "ednet_task_r_split_summary.csv": "908d7358edfae2117543a6f9e850d8ec8debdfa5af283d340c64f5ccd0095704"
+    },
+    "elapsed_seconds": 871.077
+  },
+  "assistments_task_r_prep_manifest": {
+    "status": "development_test_labels_not_scored",
+    "dataset": "assistments",
+    "population_note": "full ASSISTments 2012-13 population (46,220 valid learners)",
+    "input": {
+      "path": "assistments_repeat_events.csv.gz",
+      "sha256": "e2d08d96f514e3de2b0aebecdb67793ca132a26390d386cc69d7f9fe6063c6f6",
+      "bytes": 10228869
+    },
+    "shared_code": {
+      "path": "common.py",
+      "sha256": "39ed3856a2084fd56b507f739e405de58835671d0591d8fcd46015cac2f11a6f"
+    },
+    "script_sha256": "952f276b94aeff565974e8bfb0770203715447c6d43a1d909d215345049e4298",
+    "config_sha256": "c320a0f387857e2fe91f72a126fc5e3c5047978133de004db29966d18042175a",
+    "counts": {
+      "input_rows": 222996,
+      "excluded_outside_primary_definition": 8396,
+      "primary_rows": 214600,
+      "output_rows": 214600,
+      "output_learners": 10822,
+      "learner_split_overlap": 0
+    },
+    "summary": [
+      {
+        "outer_split": "test",
+        "phase": "prefix",
+        "n_events": 21292,
+        "n_learners": 1551,
+        "outcome_rate": 0.7026582754086041,
+        "unseen_item_rate": 0.16264324628968627
+      },
+      {
+        "outer_split": "test",
+        "phase": "suffix",
+        "n_events": 8529,
+        "n_learners": 1327,
+        "outcome_rate": 0.6789776058154532,
+        "unseen_item_rate": 0.13295814280689414
+      },
+      {
+        "outer_split": "train",
+        "phase": "prefix",
+        "n_events": 106523,
+        "n_learners": 7591,
+        "outcome_rate": 0.7179951747509927,
+        "unseen_item_rate": 0.1660017085512049
+      },
+      {
+        "outer_split": "train",
+        "phase": "suffix",
+        "n_events": 42527,
+        "n_learners": 6403,
+        "outcome_rate": 0.7055987960589744,
+        "unseen_item_rate": 0.14395560467467727
+      },
+      {
+        "outer_split": "validation",
+        "phase": "prefix",
+        "n_events": 25527,
+        "n_learners": 1680,
+        "outcome_rate": 0.7090923336075527,
+        "unseen_item_rate": 0.17542210208798528
+      },
+      {
+        "outer_split": "validation",
+        "phase": "suffix",
+        "n_events": 10202,
+        "n_learners": 1411,
+        "outcome_rate": 0.6912370123505195,
+        "unseen_item_rate": 0.15222505391099783
+      }
+    ],
+    "output_hashes": {
+      "assistments_task_r_dev_events.csv.gz": "da2ae1a1f0da4d1ccf8d959cb98ff782a55b7c294aa3086b38861ae82e3b40af",
+      "assistments_task_r_test_locked.csv.gz": "c61533555f381f0151b356e7e0b08c67864e07436b1bfbb54f89f1fc8a1037d3",
+      "assistments_task_r_split_summary.csv": "bcd64358105086f4a102e85f8cba436698e5dddb9d4126de5b29c6a0d1812236"
+    },
+    "elapsed_seconds": 159.243
+  },
+  "duolingo_task_r_prep_manifest": {
+    "status": "independent_development_test_labels_not_scored",
+    "dataset": "duolingo",
+    "population_note": "Duolingo HLR public traces (Settles & Meeder 2016; CC BY-NC 4.0), all 115k learners, ~12-day release window; spaced-repetition-designed positive-control setting",
+    "input": {
+      "path": "duolingo_exact_item_repeat_events.csv.gz",
+      "sha256": "a5df0e3c5127c6a607a8f6ef57543471981c310e9a3550d30f6efdab7f88673b",
+      "bytes": 135740513
+    },
+    "shared_code": {
+      "path": "common.py",
+      "sha256": "39ed3856a2084fd56b507f739e405de58835671d0591d8fcd46015cac2f11a6f"
+    },
+    "script_sha256": "4e5a1c47ef3227a2558853b04f578258ffec1c0b37b1c475c09a7c617a51c2cf",
+    "config_sha256": "46b7dd67de3e8479575057f468b858608aa1a4f983a215eb717b99a5ab4dfe94",
+    "counts": {
+      "input_rows": 6992597,
+      "excluded_outside_primary_definition": 122,
+      "primary_rows": 6992475,
+      "output_rows": 6992475,
+      "output_learners": 64996,
+      "learner_split_overlap": 0
+    },
+    "summary": [
+      {
+        "outer_split": "test",
+        "phase": "prefix",
+        "n_events": 727596,
+        "n_learners": 9712,
+        "outcome_rate": 0.8566306026971011,
+        "unseen_item_rate": 0.004113546528568051
+      },
+      {
+        "outer_split": "test",
+        "phase": "suffix",
+        "n_events": 306442,
+        "n_learners": 9400,
+        "outcome_rate": 0.8592653748507059,
+        "unseen_item_rate": 0.0012367756378042175
+      },
+      {
+        "outer_split": "train",
+        "phase": "prefix",
+        "n_events": 3470448,
+        "n_learners": 45564,
+        "outcome_rate": 0.8551844027053568,
+        "unseen_item_rate": 0.007101100491924962
+      },
+      {
+        "outer_split": "train",
+        "phase": "suffix",
+        "n_events": 1461948,
+        "n_learners": 44070,
+        "outcome_rate": 0.8583848399532679,
+        "unseen_item_rate": 0.002945385198379149
+      },
+      {
+        "outer_split": "validation",
+        "phase": "prefix",
+        "n_events": 722033,
+        "n_learners": 9720,
+        "outcome_rate": 0.852582915185317,
+        "unseen_item_rate": 0.005195053411686169
+      },
+      {
+        "outer_split": "validation",
+        "phase": "suffix",
+        "n_events": 304008,
+        "n_learners": 9392,
+        "outcome_rate": 0.8557932685981948,
+        "unseen_item_rate": 0.0017269282387305598
+      }
+    ],
+    "output_hashes": {
+      "duolingo_task_r_dev_events.csv.gz": "674382ec37628a3d41d4863edefaf7a3f617e3f6392fbc973ee903f23676f755",
+      "duolingo_task_r_test_locked.csv.gz": "b4a32e3f5f145400a259defbac16f63a9049dc869e0ba8fc813562ef5c3304b2",
+      "duolingo_task_r_split_summary.csv": "a6f3e4f4c44c5ce6d9fe8fca087c3368d0ea6783ebd9e773264e571d2e601740"
+    },
+    "elapsed_seconds": 2633.378
+  }
+}

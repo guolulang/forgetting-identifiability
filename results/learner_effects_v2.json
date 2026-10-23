@@ -1,0 +1,368 @@
+{
+  "assistments": {
+    "selected": {
+      "R4a": [
+        0.1,
+        0.25,
+        0.0
+      ],
+      "R4b": [
+        0.1,
+        0.25,
+        0.0
+      ]
+    },
+    "validation_log_loss": {
+      "R3": 0.540557500726393,
+      "R4a": 0.5301884855556145,
+      "R4b": 0.5301884855556145
+    },
+    "contrasts": {
+      "R4b_minus_R4a": {
+        "n_learners": 1164,
+        "n_events": 8636,
+        "event_weighted": 0.0,
+        "event_ci": [
+          0.0,
+          0.0
+        ],
+        "learner_weighted": 0.0,
+        "learner_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "R4b_minus_R4a_prior_correct_rows": {
+        "n_learners": 1019,
+        "n_events": 5652,
+        "event_weighted": 0.0,
+        "event_ci": [
+          0.0,
+          0.0
+        ],
+        "learner_weighted": 0.0,
+        "learner_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "R4b_minus_R4a_prior_incorrect_rows": {
+        "n_learners": 779,
+        "n_events": 2984,
+        "event_weighted": 0.0,
+        "event_ci": [
+          0.0,
+          0.0
+        ],
+        "learner_weighted": 0.0,
+        "learner_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "R4a_minus_R3": {
+        "n_learners": 1164,
+        "n_events": 8636,
+        "event_weighted": 0.010369015170778382,
+        "event_ci": [
+          1.755795604568882e-05,
+          0.026108597438222095
+        ],
+        "learner_weighted": 0.0005470736396010166,
+        "learner_ci": [
+          -0.0002510689863387674,
+          0.001343352598221081
+        ]
+      }
+    },
+    "classification": "not_supported",
+    "split_half_reliability_of_d": {}
+  },
+  "duolingo": {
+    "selected": {
+      "R4a": [
+        0.25,
+        0.0,
+        0.0
+      ],
+      "R4b": [
+        0.25,
+        0.0,
+        0.0
+      ]
+    },
+    "validation_log_loss": {
+      "R3": 0.43405544615329283,
+      "R4a": 0.43351810257260953,
+      "R4b": 0.43351810257260953
+    },
+    "contrasts": {
+      "R4b_minus_R4a": {
+        "n_learners": 4832,
+        "n_events": 87201,
+        "event_weighted": 0.0,
+        "event_ci": [
+          0.0,
+          0.0
+        ],
+        "learner_weighted": 0.0,
+        "learner_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "R4b_minus_R4a_prior_correct_rows": {
+        "n_learners": 4639,
+        "n_events": 72063,
+        "event_weighted": 0.0,
+        "event_ci": [
+          0.0,
+          0.0
+        ],
+        "learner_weighted": 0.0,
+        "learner_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "R4b_minus_R4a_prior_incorrect_rows": {
+        "n_learners": 3166,
+        "n_events": 15138,
+        "event_weighted": 0.0,
+        "event_ci": [
+          0.0,
+          0.0
+        ],
+        "learner_weighted": 0.0,
+        "learner_ci": [
+          0.0,
+          0.0
+        ]
+      },
+      "R4a_minus_R3": {
+        "n_learners": 4832,
+        "n_events": 87201,
+        "event_weighted": 0.0005373435806831998,
+        "event_ci": [
+          -0.00018689121668667214,
+          0.0012519738920617044
+        ],
+        "learner_weighted": 0.001192748037510656,
+        "learner_ci": [
+          0.0005799701005374333,
+          0.0017977732933175967
+        ]
+      }
+    },
+    "classification": "not_supported",
+    "split_half_reliability_of_d": {}
+  },
+  "ednet": {
+    "selected": {
+      "R4a": [
+        0.5,
+        1.0,
+        0.0
+      ],
+      "R4b": [
+        0.5,
+        1.0,
+        0.25
+      ]
+    },
+    "validation_log_loss": {
+      "R3": 0.44980460351010787,
+      "R4a": 0.43799987739986085,
+      "R4b": 0.4412867901359245
+    },
+    "contrasts": {
+      "R4b_minus_R4a": {
+        "n_learners": 901,
+        "n_events": 32142,
+        "event_weighted": -0.003286912736063669,
+        "event_ci": [
+          -0.014125020462103836,
+          0.006552282183757953
+        ],
+        "learner_weighted": 0.00015833011027031454,
+        "learner_ci": [
+          -0.0002419449436514741,
+          0.0005289437333951339
+        ]
+      },
+      "R4b_minus_R4a_prior_correct_rows": {
+        "n_learners": 585,
+        "n_events": 17989,
+        "event_weighted": -0.005855364458818057,
+        "event_ci": [
+          -0.025410787900233087,
+          0.013176117369214535
+        ],
+        "learner_weighted": 0.0001804111489115143,
+        "learner_ci": [
+          -0.001247117143157767,
+          0.0016017014353966203
+        ]
+      },
+      "R4b_minus_R4a_prior_incorrect_rows": {
+        "n_learners": 867,
+        "n_events": 14153,
+        "event_weighted": -2.2313143000099177e-05,
+        "event_ci": [
+          -3.897805127640473e-05,
+          -8.114226217380459e-06
+        ],
+        "learner_weighted": -1.2353602850948962e-05,
+        "learner_ci": [
+          -2.5218450861204136e-05,
+          -3.003149465733628e-07
+        ]
+      },
+      "R4a_minus_R3": {
+        "n_learners": 901,
+        "n_events": 32142,
+        "event_weighted": 0.011804726110247044,
+        "event_ci": [
+          -1.2504482713894133e-05,
+          0.02288874112044084
+        ],
+        "learner_weighted": 0.013146783882132446,
+        "learner_ci": [
+          0.008392181877594043,
+          0.017948039684165494
+        ]
+      }
+    },
+    "classification": "not_supported",
+    "split_half_reliability_of_d": {
+      "min_5": {
+        "n_learners": 332,
+        "pearson_r_halves": 0.546773331137183,
+        "spearman_rho_halves": 0.23217783356828964,
+        "spearman_brown": 0.706985723286549,
+        "median_within_learner_sd_log_gap": 0.4976331415957559
+      },
+      "min_10": {
+        "n_learners": 233,
+        "pearson_r_halves": 0.5662971105854226,
+        "spearman_rho_halves": 0.26907613377200473,
+        "spearman_brown": 0.7231030521070964,
+        "median_within_learner_sd_log_gap": 0.5494133265946518
+      },
+      "min_20": {
+        "n_learners": 147,
+        "pearson_r_halves": 0.6032857648122327,
+        "spearman_rho_halves": 0.36419240039592293,
+        "spearman_brown": 0.7525617429565165,
+        "median_within_learner_sd_log_gap": 0.5268456591656772
+      }
+    }
+  },
+  "ednet_pop": {
+    "selected": {
+      "R4a": [
+        0.5,
+        1.0,
+        0.0
+      ],
+      "R4b": [
+        0.5,
+        1.0,
+        0.25
+      ]
+    },
+    "validation_log_loss": {
+      "R3": 0.43761458618572985,
+      "R4a": 0.4174616311773985,
+      "R4b": 0.41534117030528794
+    },
+    "contrasts": {
+      "R4b_minus_R4a": {
+        "n_learners": 2543,
+        "n_events": 65021,
+        "event_weighted": 0.002120460872110552,
+        "event_ci": [
+          0.0012311059619718751,
+          0.0030533582092674865
+        ],
+        "learner_weighted": 0.0001947878937615304,
+        "learner_ci": [
+          2.880804361097104e-05,
+          0.0003791012474615869
+        ]
+      },
+      "R4b_minus_R4a_prior_correct_rows": {
+        "n_learners": 1636,
+        "n_events": 36897,
+        "event_weighted": 0.0037521423002038366,
+        "event_ci": [
+          0.0022128279544343103,
+          0.005345101922328876
+        ],
+        "learner_weighted": 0.0005759753143938304,
+        "learner_ci": [
+          7.457227168015425e-05,
+          0.0011140847992518199
+        ]
+      },
+      "R4b_minus_R4a_prior_incorrect_rows": {
+        "n_learners": 2305,
+        "n_events": 28124,
+        "event_weighted": -2.020722817240683e-05,
+        "event_ci": [
+          -3.257522395782428e-05,
+          -8.226711408984331e-06
+        ],
+        "learner_weighted": -9.286209148122451e-06,
+        "learner_ci": [
+          -1.9852747328648163e-05,
+          -2.602420650842558e-07
+        ]
+      },
+      "R4a_minus_R3": {
+        "n_learners": 2543,
+        "n_events": 65021,
+        "event_weighted": 0.020152955008331357,
+        "event_ci": [
+          0.014615729757617506,
+          0.026201465184776267
+        ],
+        "learner_weighted": 0.01441377717316154,
+        "learner_ci": [
+          0.01142047782226401,
+          0.017490115090687524
+        ]
+      }
+    },
+    "classification": "supported",
+    "split_half_reliability_of_d": {
+      "min_5": {
+        "n_learners": 658,
+        "pearson_r_halves": 0.612987044900716,
+        "spearman_rho_halves": 0.29466926868463955,
+        "spearman_brown": 0.7600644367710307,
+        "median_within_learner_sd_log_gap": 0.5089892534932593
+      },
+      "min_10": {
+        "n_learners": 429,
+        "pearson_r_halves": 0.6372381759636851,
+        "spearman_rho_halves": 0.3995694155876725,
+        "spearman_brown": 0.7784306343682759,
+        "median_within_learner_sd_log_gap": 0.5787954540287901
+      },
+      "min_20": {
+        "n_learners": 253,
+        "pearson_r_halves": 0.6826939983509381,
+        "spearman_rho_halves": 0.5329136229512814,
+        "spearman_brown": 0.8114297656258204,
+        "median_within_learner_sd_log_gap": 0.5571561702399811
+      }
+    }
+  },
+  "source_files": {
+    "assistments": "individual_parameter_v2_decision_assistments.json",
+    "duolingo": "individual_parameter_v2_decision_duolingo.json",
+    "ednet": "individual_parameter_v2_decision_ednet.json",
+    "ednet_pop": "individual_parameter_v2_decision_ednet_pop.json"
+  }
+}
