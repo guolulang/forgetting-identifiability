@@ -3,7 +3,7 @@
 Analyses that were run per dataset write one file per run (for example
 `temporal_reliability_ednet_pop.json`). This script merges them by dataset key,
 with later files (sorted by name) taking precedence, and writes small CSV/JSON
-files that are tracked in the repository. The figures are drawn from results/.
+files that are tracked in the repository.
 """
 
 from __future__ import annotations

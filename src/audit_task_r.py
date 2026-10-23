@@ -3,7 +3,13 @@
 Each check writes a PASS/FLAG/FAIL row with the evidence used. Reads only:
 the prepared tables, the repeat-event tables, and (for EdNet) a random
 sample of raw KT1 learner files plus questions.csv. Locked test files are
-opened only to check learner-set disjointness; their outcomes are not used.
+opened only to check learner-set disjointness and row counts; their outcomes
+are not used.
+
+The audit was specified for ASSISTments and the EdNet legacy cohort. The EdNet
+random sample, Duolingo (checks on the prepared tables only; its event table
+was built outside this repository), and the row-count reconciliation were
+added before submission (docs/analysis_log.md, entry 18).
 """
 
 from __future__ import annotations
@@ -36,7 +42,9 @@ FEATURES = [
 E0_INPUT = {
     "assistments": "outputs/events/assistments_repeat_events.csv.gz",
     "ednet": "outputs/events/ednet_legacy_repeat_events.csv.gz",
+    "ednet_pop": "outputs/events/ednet_sample_repeat_events.csv.gz",
 }
+DATASETS = ["assistments", "ednet", "ednet_pop", "duolingo"]
 rows: list[dict] = []
 
 
@@ -90,6 +98,34 @@ def check_gap_consistency(dataset: str) -> None:
         "same-item gap = target start - prior same-item end; prior strictly earlier",
         status,
         {"rows": int(len(events)), "max_abs_error_days": max_error, "prior_start_not_before_target": prior_not_before},
+    )
+
+
+def check_row_reconciliation(dataset: str, dev: pd.DataFrame, test_ids: pd.DataFrame) -> None:
+    """Every event-table target inside the primary definition must reach the modeling tables.
+
+    The expected count is computed without parsing timestamps, so rows lost to a
+    parsing failure in prepare_task_r.py would show up here.
+    """
+    events = pd.read_csv(
+        PROJECT_ROOT / E0_INPUT[dataset],
+        usecols=["correct", "prior_same_item_correct", "gap_status", "same_item_gap_days"],
+    )
+    expected = int(
+        (
+            events["correct"].isin([0, 1])
+            & events["prior_same_item_correct"].isin([0, 1])
+            & events["gap_status"].eq("positive")
+            & events["same_item_gap_days"].gt(0)
+            & events["same_item_gap_days"].le(180.0)
+        ).sum()
+    )
+    prepared = int(len(dev) + len(test_ids))
+    record(
+        dataset,
+        "event-table targets with 0 < gap <= 180 days all reach the modeling tables",
+        "PASS" if expected == prepared else "FAIL",
+        {"event_table_rows": int(len(events)), "expected": expected, "prepared": prepared},
     )
 
 
@@ -176,20 +212,22 @@ def check_univariate_auc(dataset: str, dev: pd.DataFrame) -> None:
     )
 
 
-def check_ednet_labels_against_raw(dev: pd.DataFrame, n_learners: int = 300) -> None:
+def check_ednet_labels_against_raw(dataset: str, dev: pd.DataFrame, n_learners: int = 300) -> None:
     questions = pd.read_csv(PROJECT_ROOT / "data" / "raw" / "ednet" / "contents" / "questions.csv")
     answer_key = dict(zip(questions["question_id"], questions["correct_answer"]))
     rng = np.random.default_rng(SEED)
     learners = rng.choice(sorted(dev["learner_id"].unique()), size=n_learners, replace=False)
     events = pd.read_csv(
-        PROJECT_ROOT / E0_INPUT["ednet"],
+        PROJECT_ROOT / E0_INPUT[dataset],
         usecols=["user_id", "problem_id", "start_time", "end_time", "correct"],
         dtype={"user_id": str},
     )
     events = events.loc[events["user_id"].isin(set(learners))]
     checked = mismatched_label = missing_in_raw = mismatched_end = 0
     for learner in learners:
-        raw_path = PROJECT_ROOT / "data" / "raw" / "ednet" / "KT1" / f"u{learner}.csv"
+        # The legacy cohort uses the numeric part of the file name; the random sample uses the file name.
+        file_name = learner if learner.startswith("u") else f"u{learner}"
+        raw_path = PROJECT_ROOT / "data" / "raw" / "ednet" / "KT1" / f"{file_name}.csv"
         raw = pd.read_csv(raw_path)
         raw["start_time"] = pd.to_datetime(raw["timestamp"], unit="ms", utc=True)
         raw["end_time"] = pd.to_datetime(raw["timestamp"] + raw["elapsed_time"], unit="ms", utc=True)
@@ -211,7 +249,7 @@ def check_ednet_labels_against_raw(dev: pd.DataFrame, n_learners: int = 300) -> 
         mismatched_end += int((present["end_time_raw"] != present["end_time"]).sum())
     status = "PASS" if missing_in_raw == 0 and mismatched_label == 0 and mismatched_end == 0 else "FAIL"
     record(
-        "ednet",
+        dataset,
         "repeat-event labels and timestamps match raw KT1 + official answer key (random learner sample)",
         status,
         {
@@ -225,16 +263,22 @@ def check_ednet_labels_against_raw(dev: pd.DataFrame, n_learners: int = 300) -> 
 
 
 def main() -> None:
-    for dataset in ["assistments", "ednet"]:
+    datasets = DATASETS
+    if "--datasets" in sys.argv:
+        datasets = [a for a in sys.argv[sys.argv.index("--datasets") + 1:] if not a.startswith("--")]
+    for dataset in datasets:
         dev, test_ids = load_prep(dataset)
         check_splits(dataset, dev, test_ids)
         check_duplicates(dataset, dev)
-        check_gap_consistency(dataset)
+        if dataset in E0_INPUT:
+            check_row_reconciliation(dataset, dev, test_ids)
+            check_gap_consistency(dataset)
         check_learner_history_ties(dataset, dev)
         check_difficulty_bruteforce(dataset, dev)
         check_univariate_auc(dataset, dev)
-        if dataset == "ednet":
-            check_ednet_labels_against_raw(dev)
+        if dataset.startswith("ednet"):
+            check_ednet_labels_against_raw(dataset, dev)
+        del dev, test_ids
     out = REPO_ROOT / "outputs" / "audit"
     out.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(out / "task_r_integrity_audit.csv", index=False)

@@ -18,15 +18,16 @@ Times are local (UTC+8).
 | 10 | 2026-10-12 09:06 | Duolingo dataset mapping and analyses with the existing rules | Before any Duolingo outcome was modeled. |
 | 11 | 2026-10-12 09:18 | Item-versus-learner ("what versus who") comparison | Before running. |
 | 12 | 2026-10-12 11:18 | Revision of the item-versus-learner decision rule to make learner weighting primary | After the EdNet and ASSISTments results. Both versions reported. |
-| 13 | 2026-10-12 11:46 | Single evaluation on test learners | Tuning copied from the validation stage; a dry run with validation learners standing in for test learners reproduced all validation results before the test learners were scored. |
+| 13 | 2026-10-12 11:46 | Single evaluation on test learners | Tuning copied from the validation stage; a dry run on ASSISTments, with validation learners standing in for test learners, reproduced the ASSISTments validation results before the test learners were scored. |
 | 14 | 2026-10-12 17:53 | Early-late stability of learner effects | Added after the main analyses for comparison with Sense et al. (2016). Descriptive; no decision rule. |
 | 15 | 2026-10-14 11:21 | EdNet legacy cohort rebuilt from the raw KT1 logs | The legacy cohort had been analyzed from a preprocessed event file in which some attempts were missing, which shortened a number of adjacent gaps. The rebuilt table has the same targets, labels, and same-item gaps; adjacent gaps were corrected. All legacy-cohort analyses were rerun; log losses changed in the sixth decimal place and every reported figure was unchanged. |
 | 16 | 2026-10-14 | Correction of timestamp parsing in `src/prepare_task_r.py`; full rerun of the EdNet analyses | Found while releasing the code, after the test evaluation. See "Corrections after the test evaluation" below. |
 | 17 | 2026-10-23 15:33 | Designed-variation simulation (config section `designed_variation_simulation`, `src/designed_variation_simulation.py`; config SHA-256 fe69bcad..., script SHA-256 ebe2c1ba...) | Added after all other results had been seen, to ask whether contrasting review delays would make learner slopes recoverable. Registered with its decision rule before it was run. Simulation only; no learner data are re-analyzed. Outcome: all three designs met the rule; with a quarter of the prior-correct reviews assigned to 1 or 30 days, median rank recovery at sigma_d = 0.5 was 0.61 (real schedule 0.39), with no detection at sigma_d = 0. |
+| 18 | 2026-10-23 | Integrity audit extended to the EdNet random sample and Duolingo, with a row-count check that every event-table target inside the primary definition (0 < gap <= 180 days) reaches the modeling tables (`src/audit_task_r.py`, SHA-256 4c87d53d...) | The audit had been specified for ASSISTments and the EdNet legacy cohort; the extension was made before submission, after all results were known. Checks only; no model was refitted. Outcome: every check passed in all four datasets (`results/task_r_integrity_audit.csv`). For Duolingo, the gap and raw-log checks are not available because its event table was built outside this repository. |
 
 ## Corrections after the test evaluation
 
-Entry 16. The modeling-table builder parsed target timestamps with a format inferred from the first rows. EdNet timestamps that fall exactly on a whole second are written without a fractional part, did not match the inferred format, and were silently set to missing and dropped. This removed 78,177 of 1,968,708 repeat targets (4.0%) from the EdNet random sample. The affected rows are concentrated in 2019 (6.4% of 2019 targets versus 0.1% in 2017-2018) and in 2,700 of 24,221 learners, so the exclusion was not random. It did not create leakage: the same rows were missing from training, validation, and test, and from every feature. ASSISTments, Duolingo, and the original legacy-cohort table were not affected (no rows lost).
+Entry 16. The modeling-table builder parsed target timestamps with a format inferred from the first rows. EdNet timestamps that fall exactly on a whole second are written without a fractional part, did not match the inferred format, and were silently set to missing and dropped. This removed 78,177 of 1,968,708 repeat events (4.0%) from the EdNet random sample. The affected rows are concentrated in 2019 (6.4% of 2019 targets versus 0.1% in 2017-2018) and in 2,700 of 24,221 learners, so the exclusion was not random. It did not create leakage: the same rows were missing from training, validation, and test, and from every feature. ASSISTments, Duolingo, and the original legacy-cohort table were not affected (no rows lost).
 
 The parser now reads ISO 8601 timestamps explicitly. All EdNet analyses (random sample and legacy cohort) were rerun from the event tables onward with unchanged code, configuration, decision rules, and tuning procedures. Because tuning is automatic and uses training learners only, no choice was made by hand in the rerun. The test learners of the EdNet random sample were therefore scored a second time; the paper reports the corrected run, and the test results of the earlier run are kept in `results/superseded/`.
 
@@ -37,9 +38,12 @@ Outcome of the rerun. The EdNet random sample now has 1,864,594 repeat targets f
 
 ## Integrity checks
 
+Results are in `results/task_r_integrity_audit.csv` (entries 2 and 18).
+
 * Learner sets are disjoint across training, validation, and test splits.
+* Every event-table target inside the primary definition reaches the modeling tables (ASSISTments and both EdNet cohorts).
 * Same-item gaps are reproduced from timestamps; every prior attempt precedes its target.
 * Prequential item difficulty matches a brute-force recomputation on sampled rows.
 * No single feature determines the label (largest univariate AUC 0.74).
-* EdNet labels and timestamps match the raw logs and the official answer key on a random sample of learners.
-* The event tables were cross-checked against an earlier, independently written pipeline: all 1,968,708 repeat targets of the EdNet random sample and all 222,996 ASSISTments repeat targets matched row for row, and the coverage figures were reproduced.
+* EdNet labels and timestamps match the raw logs and the official answer key on a random sample of 300 learners in each cohort.
+* The event tables were cross-checked against an earlier, independently written pipeline: all 1,968,708 repeat events of the EdNet random sample and all 222,996 ASSISTments repeat events matched row for row, and the coverage figures were reproduced.

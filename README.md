@@ -6,12 +6,11 @@ The analysis asks whether forgetting rates of individual learners can be identif
 
 ```
 configs/analysis.yaml   analysis settings, decision rules, and dataset definitions
-src/                    all scripts 
+src/                    all scripts
 docs/analysis_log.md    order of analyses, registration dates, and deviations from the plans
-results/                summary results 
-figures/                figures
-data/raw/               place the raw datasets here 
-outputs/                intermediate files written by the scripts 
+results/                summary results
+data/raw/               place the raw datasets here
+outputs/                intermediate files written by the scripts
 ```
 
 ## Data
@@ -26,7 +25,7 @@ The raw data are not redistributed. Download them from the providers and place t
 
 ## Requirements
 
-Python 3.11 and the packages in `requirements.txt` (`pip install -r requirements.txt`). Pandoc and a LaTeX installation are needed only to rebuild the manuscript, not for the analyses. The EdNet builder reads about 784,000 small files; the full-population coverage run takes roughly 1 to 2 hours on a desktop machine.
+Python 3.11 and the packages in `requirements.txt` (`pip install -r requirements.txt`). The EdNet builder reads about 784,000 small files; the full-population coverage run takes roughly 1 to 2 hours on a desktop machine.
 
 ## Pipeline
 
@@ -64,20 +63,13 @@ Run the scripts from the repository root in this order.
 
 6. Single evaluation on test learners: `src/test_confirmation.py`. Use `--dry-run-on-validation` first to check that the code path reproduces the validation results; the test learners should be scored only once.
 
-7. Collect the summary results into `results/` and draw the figures:
-
-   ```bash
-   python src/collect_results.py
-   python src/make_figures.py
-   ```
-
-   The figures are drawn from `results/` only, so they can be redrawn without the raw data. `python src/make_figures.py --style springer` writes the same figures in the style required by Springer journals (sans-serif lettering, panel letters only, files `Fig1`-`Fig4`) to `figures/springer/`.
+7. Collect the summary results into `results/`: `python src/collect_results.py`.
 
 Most scripts accept `--datasets` to run a subset; per-subset outputs are written under separate names and merged by `src/collect_results.py`. Every script records SHA-256 hashes of its configuration and code, and `MANIFEST.sha256` lists the hashes of all tracked files.
 
 ## Results
 
-`results/` holds the numbers reported in the paper: data summaries (`data_summary.csv`), coverage (`coverage_summary.json`, `selection_function.csv`), Task R metrics and contrasts on validation learners (`task_r_validation_*.csv`), the test evaluation (`test_evaluation.json`), learner and item effects (`learner_effects_v1.json`, `learner_effects_v2.json`, `item_vs_learner.json`), stability over time (`temporal_reliability.json`), the recovery simulation (`recovery_simulation_*.csv`), opportunity-gradient tests, the integrity audit, and the build manifests. Dataset keys are `ednet_pop` (EdNet random sample), `ednet` (EdNet legacy cohort), `assistments`, and `duolingo`.
+`results/` holds the numbers reported in the paper: data summaries (`data_summary.csv`), coverage (`coverage_summary.json`, `selection_function.csv`), Task R metrics and contrasts on validation learners (`task_r_validation_*.csv`), the test evaluation (`test_evaluation.json`), learner and item effects (`learner_effects_v1.json`, `learner_effects_v2.json`, `item_vs_learner.json`), stability over time (`temporal_reliability.json`), the recovery and designed-variation simulations (`recovery_simulation_*.csv`, `designed_variation_*.csv`), opportunity-gradient tests, the integrity audit, and the build manifests.
 
 ## Terms used in the code
 
@@ -108,4 +100,4 @@ Code: MIT License (see `LICENSE`). The datasets are subject to their providers' 
 
 ## Citation
 
-If you use this code, please cite the paper .
+If you use this code, please cite the accompanying paper.

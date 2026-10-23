@@ -1,8 +1,7 @@
 """Build the Task R development table for one dataset.
 
 Reads a repeat-event table (src/build_*_events.py) and writes all products
-under outputs/<dataset>/prep. Shared helpers are imported
-from src/common.py; its hash is recorded in the manifest.
+under outputs/<dataset>/prep.
 """
 
 from __future__ import annotations
