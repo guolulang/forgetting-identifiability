@@ -61,15 +61,19 @@ Run the scripts from the repository root in this order.
 
 5. Recovery simulation (RQ4): `src/wp3_recovery_simulation.py`, then `src/designed_variation_simulation.py` (the same simulation with part of the reviews assigned to contrasting delays).
 
-6. Single evaluation on test learners: `src/test_confirmation.py`. Use `--dry-run-on-validation` first to check that the code path reproduces the validation results; the test learners should be scored only once.
+6. Robustness, reliability, and extended simulations (analysis log entries 19 and 20), from the modeling tables of step 3:
+   - `python src/revision_reliability_robustness.py`: learner effects with delay in days and around a gradient-boosted population model, half-life regression with a learner-specific log half-life, and split-half reliability with Spearman-Brown and ICC(A,1) (Section 4.5).
+   - `python src/revision_extended_simulation.py`: the recovery and designed-variation simulations with 20 replicates per condition, a finer grid of $\sigma_d$, and further delay pairs (Section 4.6). The first five replicates reproduce those of step 5.
 
-7. Collect the summary results into `results/`: `python src/collect_results.py`.
+7. Single evaluation on test learners: `src/test_confirmation.py`. Use `--dry-run-on-validation` first to check that the code path reproduces the validation results; the test learners should be scored only once.
+
+8. Collect the summary results into `results/`: `python src/collect_results.py`.
 
 Most scripts accept `--datasets` to run a subset; per-subset outputs are written under separate names and merged by `src/collect_results.py`. Every script records SHA-256 hashes of its configuration and code, and `MANIFEST.sha256` lists the hashes of all tracked files.
 
 ## Results
 
-`results/` holds the numbers reported in the paper: data summaries (`data_summary.csv`), coverage (`coverage_summary.json`, `selection_function.csv`), Task R metrics and contrasts on validation learners (`task_r_validation_*.csv`), the test evaluation (`test_evaluation.json`), learner and item effects (`learner_effects_v1.json`, `learner_effects_v2.json`, `item_vs_learner.json`), stability over time (`temporal_reliability.json`), the recovery and designed-variation simulations (`recovery_simulation_*.csv`, `designed_variation_*.csv`), opportunity-gradient tests, the integrity audit, and the build manifests.
+`results/` holds the numbers reported in the paper: data summaries (`data_summary.csv`), coverage (`coverage_summary.json`, `selection_function.csv`), Task R metrics and contrasts on validation learners (`task_r_validation_*.csv`), the test evaluation (`test_evaluation.json`), learner and item effects (`learner_effects_v1.json`, `learner_effects_v2.json`, `item_vs_learner.json`), stability over time (`temporal_reliability.json`), the recovery and designed-variation simulations (`extended_simulation_*.csv`, 20 replicates per condition; the five-replicate runs in `recovery_simulation_*.csv` and `designed_variation_*.csv`), robustness and reliability of learner effects and half-life regression (`reliability_robustness.json`), opportunity-gradient tests, the integrity audit, and the build manifests.
 
 ## Terms used in the code
 
@@ -84,6 +88,8 @@ The scripts use short internal labels. Their counterparts in the paper are:
 | who vs what, `who_vs_what_test.py` | learner versus item slopes |
 | WP3, `wp3_recovery_simulation.py` | recovery simulation (Section 3.7, RQ4) |
 | `designed_variation_simulation.py` | designed variation in review timing (Section 3.7) |
+| `revision_reliability_robustness.py`, variants `linear_delay`, `boosted_offset`, `hlr` | robustness analyses (Sections 3.6 and 4.5) |
+| `revision_extended_simulation.py`, `kind` = `recovery` / `design` | simulations reported in Tables 6 and 7 and Figs. 5 and 6 |
 | `ednet_pop` | EdNet random sample (12.5% of learner files) |
 | `ednet` | EdNet legacy cohort (at least 50 interactions) |
 | prefix / suffix | each learner's earlier and later repeat targets |

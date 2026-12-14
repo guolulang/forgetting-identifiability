@@ -1,0 +1,1079 @@
+{
+  "assistments": {
+    "n_train_rows": 123729,
+    "n_validation_rows": 29875,
+    "variants": [
+      {
+        "variant": "main",
+        "coding": "log",
+        "tau_level": [
+          0.1,
+          0.25
+        ],
+        "tau_d_selected": 0.0,
+        "slope_gain": {
+          "n_learners": 1164,
+          "n_events": 8636,
+          "event_weighted": 0.0,
+          "event_ci": [
+            0.0,
+            0.0
+          ],
+          "learner_weighted": 0.0,
+          "learner_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "level_gain": {
+          "n_learners": 1164,
+          "n_events": 8636,
+          "event_weighted": 0.010369015170778382,
+          "event_ci": [
+            9.631449364719545e-05,
+            0.02697593415127375
+          ],
+          "learner_weighted": 0.000547073639601109,
+          "learner_ci": [
+            -0.00025619953868174437,
+            0.0013490173287871293
+          ]
+        },
+        "auc_level": 0.7602531817213257,
+        "auc_slope": 0.7602531817213257,
+        "log_loss_offset": 0.5405575007263955,
+        "reliability": {
+          "min_5": {
+            "n_learners": 395,
+            "a": {
+              "pearson": 0.4647095173247132,
+              "spearman": 0.23442411002007482,
+              "spearman_brown_pearson": 0.6345415412791248,
+              "spearman_brown_spearman": 0.3798112951897262,
+              "icc_a1": 0.463058872695107,
+              "icc_a1_spearman_brown": 0.6330010108781259
+            },
+            "d": {
+              "pearson": 0.17347750010267876,
+              "spearman": 0.11929829685403803,
+              "spearman_brown_pearson": 0.29566395621134545,
+              "spearman_brown_spearman": 0.21316622599952928,
+              "icc_a1": 0.17371928560716648,
+              "icc_a1_spearman_brown": 0.29601504846587107
+            }
+          },
+          "min_10": {
+            "n_learners": 175,
+            "a": {
+              "pearson": 0.5431445792998709,
+              "spearman": 0.3280116435288849,
+              "spearman_brown_pearson": 0.7039451605322647,
+              "spearman_brown_spearman": 0.4939891078925627,
+              "icc_a1": 0.5395388521318116,
+              "icc_a1_spearman_brown": 0.700909693035298
+            },
+            "d": {
+              "pearson": 0.23303167303891917,
+              "spearman": 0.1988513210927004,
+              "spearman_brown_pearson": 0.3779816498380635,
+              "spearman_brown_spearman": 0.3317364173423209,
+              "icc_a1": 0.23351811051946447,
+              "icc_a1_spearman_brown": 0.3786212922664335
+            }
+          },
+          "min_20": {
+            "n_learners": 48,
+            "a": {
+              "pearson": 0.7456602759431423,
+              "spearman": 0.5616587060356057,
+              "spearman_brown_pearson": 0.8543017060295747,
+              "spearman_brown_spearman": 0.7193104407062422,
+              "icc_a1": 0.7289902664558472,
+              "icc_a1_spearman_brown": 0.8432554891707521
+            },
+            "d": {
+              "pearson": 0.16035333045734412,
+              "spearman": 0.2254667824576639,
+              "spearman_brown_pearson": 0.2763870732273283,
+              "spearman_brown_spearman": 0.3679688192045354,
+              "icc_a1": 0.16087885367166466,
+              "icc_a1_spearman_brown": 0.2771673429364862
+            }
+          }
+        },
+        "auc_change": 0.0,
+        "seconds": 5.0
+      },
+      {
+        "variant": "linear_delay",
+        "coding": "linear",
+        "tau_level": [
+          0.1,
+          0.25
+        ],
+        "tau_d_selected": 0.0,
+        "slope_gain": {
+          "n_learners": 1164,
+          "n_events": 8636,
+          "event_weighted": 0.0,
+          "event_ci": [
+            0.0,
+            0.0
+          ],
+          "learner_weighted": 0.0,
+          "learner_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "level_gain": {
+          "n_learners": 1164,
+          "n_events": 8636,
+          "event_weighted": 0.010369015170778382,
+          "event_ci": [
+            9.631449364719545e-05,
+            0.02697593415127375
+          ],
+          "learner_weighted": 0.000547073639601109,
+          "learner_ci": [
+            -0.00025619953868174437,
+            0.0013490173287871293
+          ]
+        },
+        "auc_level": 0.7602531817213257,
+        "auc_slope": 0.7602531817213257,
+        "log_loss_offset": 0.5405575007263955,
+        "reliability": {
+          "min_5": {
+            "n_learners": 395,
+            "a": {
+              "pearson": 0.4646172087318563,
+              "spearman": 0.23338454259227892,
+              "spearman_brown_pearson": 0.6344554822405052,
+              "spearman_brown_spearman": 0.3784457069678537,
+              "icc_a1": 0.4631930592458594,
+              "icc_a1_spearman_brown": 0.6331263756603556
+            },
+            "d": {
+              "pearson": 0.11006814140502601,
+              "spearman": 0.04487917146144995,
+              "spearman_brown_pearson": 0.19830880159430844,
+              "spearman_brown_spearman": 0.08590308370044053,
+              "icc_a1": 0.10965083813400053,
+              "icc_a1_spearman_brown": 0.19763124465059737
+            }
+          },
+          "min_10": {
+            "n_learners": 175,
+            "a": {
+              "pearson": 0.5439083510278236,
+              "spearman": 0.3265024630541872,
+              "spearman_brown_pearson": 0.7045863190852337,
+              "spearman_brown_spearman": 0.4922756981580511,
+              "icc_a1": 0.5407840103922553,
+              "icc_a1_spearman_brown": 0.7019595306607337
+            },
+            "d": {
+              "pearson": 0.18416075397972198,
+              "spearman": 0.16609046126287505,
+              "spearman_brown_pearson": 0.3110401241736738,
+              "spearman_brown_spearman": 0.2848671981811758,
+              "icc_a1": 0.18290768209639974,
+              "icc_a1_spearman_brown": 0.30925098359703423
+            }
+          },
+          "min_20": {
+            "n_learners": 48,
+            "a": {
+              "pearson": 0.7455486572774799,
+              "spearman": 0.5530829353017802,
+              "spearman_brown_pearson": 0.8542284446430808,
+              "spearman_brown_spearman": 0.7122387642412804,
+              "icc_a1": 0.730536416743003,
+              "icc_a1_spearman_brown": 0.8442889842421534
+            },
+            "d": {
+              "pearson": 0.19543762379650512,
+              "spearman": 0.1455709943551889,
+              "spearman_brown_pearson": 0.32697251601606564,
+              "spearman_brown_spearman": 0.25414574054771155,
+              "icc_a1": 0.19769007017883689,
+              "icc_a1_spearman_brown": 0.33011890989347215
+            }
+          }
+        },
+        "auc_change": 0.0,
+        "seconds": 4.9
+      },
+      {
+        "variant": "boosted_offset",
+        "coding": "log",
+        "tau_level": [
+          0.1,
+          0.25
+        ],
+        "tau_d_selected": 0.0,
+        "slope_gain": {
+          "n_learners": 1164,
+          "n_events": 8636,
+          "event_weighted": 0.0,
+          "event_ci": [
+            0.0,
+            0.0
+          ],
+          "learner_weighted": 0.0,
+          "learner_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "level_gain": {
+          "n_learners": 1164,
+          "n_events": 8636,
+          "event_weighted": 0.013692383990479104,
+          "event_ci": [
+            -0.0006901432199002901,
+            0.03955494807988601
+          ],
+          "learner_weighted": 0.00038976529293847305,
+          "learner_ci": [
+            -0.0004882454322487971,
+            0.0013848602998115945
+          ]
+        },
+        "auc_level": 0.7610865977858705,
+        "auc_slope": 0.7610865977858705,
+        "log_loss_offset": 0.5429879348285112,
+        "reliability": {
+          "min_5": {
+            "n_learners": 395,
+            "a": {
+              "pearson": 0.4323911876738388,
+              "spearman": 0.1480142295537785,
+              "spearman_brown_pearson": 0.6037333814878174,
+              "spearman_brown_spearman": 0.25786131520566624,
+              "icc_a1": 0.4300294833408556,
+              "icc_a1_spearman_brown": 0.6014274367773377
+            },
+            "d": {
+              "pearson": 0.18314068228967895,
+              "spearman": 0.15599469604481495,
+              "spearman_brown_pearson": 0.3095839489438484,
+              "spearman_brown_spearman": 0.26988825567892993,
+              "icc_a1": 0.18347467397302372,
+              "icc_a1_spearman_brown": 0.3100610059648912
+            }
+          },
+          "min_10": {
+            "n_learners": 175,
+            "a": {
+              "pearson": 0.5211605011375463,
+              "spearman": 0.2208665472458576,
+              "spearman_brown_pearson": 0.6852143488446023,
+              "spearman_brown_spearman": 0.3618193122648967,
+              "icc_a1": 0.5153146902182117,
+              "icc_a1_spearman_brown": 0.6801421428099588
+            },
+            "d": {
+              "pearson": 0.2299817819130276,
+              "spearman": 0.2030116435288849,
+              "spearman_brown_pearson": 0.37395965581755203,
+              "spearman_brown_spearman": 0.33750570016658443,
+              "icc_a1": 0.2307395533033494,
+              "icc_a1_spearman_brown": 0.3749608155259756
+            }
+          },
+          "min_20": {
+            "n_learners": 48,
+            "a": {
+              "pearson": 0.7393963851375609,
+              "spearman": 0.3850412505427703,
+              "spearman_brown_pearson": 0.8501758327836072,
+              "spearman_brown_spearman": 0.5559996864958069,
+              "icc_a1": 0.7204149007826116,
+              "icc_a1_spearman_brown": 0.8374897246645528
+            },
+            "d": {
+              "pearson": 0.17691328488725772,
+              "spearman": 0.17900564481111592,
+              "spearman_brown_pearson": 0.3006394560397967,
+              "spearman_brown_spearman": 0.3036552803609244,
+              "icc_a1": 0.1765797483820982,
+              "icc_a1_spearman_brown": 0.30015772177773936
+            }
+          }
+        },
+        "auc_change": 0.0,
+        "seconds": 4.7
+      }
+    ],
+    "hlr": {
+      "theta": [
+        7.460927650913069,
+        1.464489586824519,
+        -1.4129534739867209,
+        -3.746405778718232
+      ],
+      "tau_u_selected": 0.5,
+      "log_loss_population": 0.8083652970295485,
+      "learner_gain": {
+        "n_learners": 1164,
+        "n_events": 8636,
+        "event_weighted": 0.14131979184550186,
+        "event_ci": [
+          0.006805290243787746,
+          0.381606231530271
+        ],
+        "learner_weighted": 0.02617682087084409,
+        "learner_ci": [
+          0.017105406245505602,
+          0.03622448020732166
+        ]
+      },
+      "split_half": {
+        "min_10_targets_per_half": {
+          "n_learners": 330,
+          "spearman": 0.7424068507182218,
+          "spearman_brown_spearman": 0.852162456101686,
+          "icc_a1": 0.8710972858593347
+        },
+        "min_20_targets_per_half": {
+          "n_learners": 124,
+          "spearman": 0.850486231313926,
+          "spearman_brown_spearman": 0.9192029823535014,
+          "icc_a1": 0.9224788163847892
+        },
+        "min_40_targets_per_half": {
+          "n_learners": 29,
+          "spearman": 0.886206896551724,
+          "spearman_brown_spearman": 0.939670932358318,
+          "icc_a1": 0.9587004905038357
+        }
+      },
+      "spearman_u_with_learner_level": 0.6463733034323276,
+      "n_learners_u_level": 1276,
+      "spearman_u_with_learner_slope": -0.050399652207878225,
+      "spearman_level_with_slope": -0.0030170723264094225
+    },
+    "config_sha256": "20124e7feb2878b8798a98c5f13eeff5e9479bb9fb8de03a3e671cb2af902907",
+    "script_sha256": "e79994fe85c68b5e9300493717ded520e3f9a791f221f62a729246915cfaf242"
+  },
+  "duolingo": {
+    "n_train_rows": 1122944,
+    "n_validation_rows": 233560,
+    "variants": [
+      {
+        "variant": "main",
+        "coding": "log",
+        "tau_level": [
+          0.25,
+          0.0
+        ],
+        "tau_d_selected": 0.0,
+        "slope_gain": {
+          "n_learners": 4832,
+          "n_events": 87201,
+          "event_weighted": 0.0,
+          "event_ci": [
+            0.0,
+            0.0
+          ],
+          "learner_weighted": 0.0,
+          "learner_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "level_gain": {
+          "n_learners": 4832,
+          "n_events": 87201,
+          "event_weighted": 0.000537343580683201,
+          "event_ci": [
+            -0.0001374952964361319,
+            0.0012672760198998412
+          ],
+          "learner_weighted": 0.0011927480375106575,
+          "learner_ci": [
+            0.0006182819222531286,
+            0.0017838750831332163
+          ]
+        },
+        "auc_level": 0.6444558058978855,
+        "auc_slope": 0.6444558058978855,
+        "log_loss_offset": 0.43405544615329283,
+        "reliability": {
+          "min_5": {
+            "n_learners": 2637,
+            "a": {
+              "pearson": 0.4289367045300677,
+              "spearman": 0.37748823267025866,
+              "spearman_brown_pearson": 0.6003578789322672,
+              "spearman_brown_spearman": 0.5480819708179987,
+              "icc_a1": 0.42864826935448186,
+              "icc_a1_spearman_brown": 0.600075299917119
+            },
+            "d": {
+              "pearson": 0.26803754481957137,
+              "spearman": 0.1784862965528345,
+              "spearman_brown_pearson": 0.4227596350196561,
+              "spearman_brown_spearman": 0.30290771657663057,
+              "icc_a1": 0.26756698419954256,
+              "icc_a1_spearman_brown": 0.42217411392820203
+            }
+          },
+          "min_10": {
+            "n_learners": 1691,
+            "a": {
+              "pearson": 0.44465614548708476,
+              "spearman": 0.39161167016947257,
+              "spearman_brown_pearson": 0.6155875180071492,
+              "spearman_brown_spearman": 0.5628174562833057,
+              "icc_a1": 0.4438260181655836,
+              "icc_a1_spearman_brown": 0.61479155047985
+            },
+            "d": {
+              "pearson": 0.28034190505235834,
+              "spearman": 0.17923467032965976,
+              "spearman_brown_pearson": 0.4379172531120022,
+              "spearman_brown_spearman": 0.3039847366081155,
+              "icc_a1": 0.27973915742312594,
+              "icc_a1_spearman_brown": 0.4371815237511476
+            }
+          },
+          "min_20": {
+            "n_learners": 801,
+            "a": {
+              "pearson": 0.4864441451363144,
+              "spearman": 0.43647403028010495,
+              "spearman_brown_pearson": 0.6545071292829574,
+              "spearman_brown_spearman": 0.6077019438979969,
+              "icc_a1": 0.4857217602567573,
+              "icc_a1_spearman_brown": 0.6538529262340702
+            },
+            "d": {
+              "pearson": 0.3101469588127037,
+              "spearman": 0.2473811725368227,
+              "spearman_brown_pearson": 0.47345369422338485,
+              "spearman_brown_spearman": 0.396640863247469,
+              "icc_a1": 0.3079742532940566,
+              "icc_a1_spearman_brown": 0.4709179137409493
+            }
+          }
+        },
+        "auc_change": 0.0,
+        "seconds": 62.6
+      },
+      {
+        "variant": "linear_delay",
+        "coding": "linear",
+        "tau_level": [
+          0.25,
+          0.0
+        ],
+        "tau_d_selected": 1.0,
+        "slope_gain": {
+          "n_learners": 4832,
+          "n_events": 87201,
+          "event_weighted": 2.777713971172196e-05,
+          "event_ci": [
+            -8.257298086226529e-06,
+            6.476644281180453e-05
+          ],
+          "learner_weighted": 9.140410867013206e-06,
+          "learner_ci": [
+            -1.3968591744982744e-05,
+            3.3569345730815135e-05
+          ]
+        },
+        "level_gain": {
+          "n_learners": 4832,
+          "n_events": 87201,
+          "event_weighted": 0.000537343580683201,
+          "event_ci": [
+            -0.0001374952964361319,
+            0.0012672760198998412
+          ],
+          "learner_weighted": 0.0011927480375106575,
+          "learner_ci": [
+            0.0006182819222531286,
+            0.0017838750831332163
+          ]
+        },
+        "auc_level": 0.6444558058978855,
+        "auc_slope": 0.6445264285128911,
+        "log_loss_offset": 0.43405544615329283,
+        "reliability": {
+          "min_5": {
+            "n_learners": 2637,
+            "a": {
+              "pearson": 0.42912625778542546,
+              "spearman": 0.3775826963151145,
+              "spearman_brown_pearson": 0.6005435215365781,
+              "spearman_brown_spearman": 0.5481815317876851,
+              "icc_a1": 0.42883343218436837,
+              "icc_a1_spearman_brown": 0.6002567164582333
+            },
+            "d": {
+              "pearson": 0.24083485232356755,
+              "spearman": 0.17078278937768912,
+              "spearman_brown_pearson": 0.388181959706538,
+              "spearman_brown_spearman": 0.29174120242827617,
+              "icc_a1": 0.24041453375482302,
+              "icc_a1_spearman_brown": 0.38763578983079333
+            }
+          },
+          "min_10": {
+            "n_learners": 1691,
+            "a": {
+              "pearson": 0.44489002842105546,
+              "spearman": 0.3917042403370814,
+              "spearman_brown_pearson": 0.615811611499903,
+              "spearman_brown_spearman": 0.5629130514716368,
+              "icc_a1": 0.4440527106414665,
+              "icc_a1_spearman_brown": 0.6150090053765596
+            },
+            "d": {
+              "pearson": 0.25196345769692163,
+              "spearman": 0.16883096746638276,
+              "spearman_brown_pearson": 0.40250928435311817,
+              "spearman_brown_spearman": 0.28888859410073525,
+              "icc_a1": 0.25140336135196767,
+              "icc_a1_spearman_brown": 0.40179428810285633
+            }
+          },
+          "min_20": {
+            "n_learners": 801,
+            "a": {
+              "pearson": 0.48663879269184096,
+              "spearman": 0.43626887836588296,
+              "spearman_brown_pearson": 0.6546832964188823,
+              "spearman_brown_spearman": 0.6075030726311476,
+              "icc_a1": 0.4859051544241177,
+              "icc_a1_spearman_brown": 0.6540190711061052
+            },
+            "d": {
+              "pearson": 0.27695136864904396,
+              "spearman": 0.2220519861395201,
+              "spearman_brown_pearson": 0.4337696414265891,
+              "spearman_brown_spearman": 0.36340841250295014,
+              "icc_a1": 0.2747421398387803,
+              "icc_a1_spearman_brown": 0.43105524051088107
+            }
+          }
+        },
+        "auc_change": 7.062261500556666e-05,
+        "seconds": 63.4
+      },
+      {
+        "variant": "boosted_offset",
+        "coding": "log",
+        "tau_level": [
+          0.1,
+          0.0
+        ],
+        "tau_d_selected": 0.0,
+        "slope_gain": {
+          "n_learners": 4832,
+          "n_events": 87201,
+          "event_weighted": 0.0,
+          "event_ci": [
+            0.0,
+            0.0
+          ],
+          "learner_weighted": 0.0,
+          "learner_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "level_gain": {
+          "n_learners": 4832,
+          "n_events": 87201,
+          "event_weighted": 0.00015047453885763603,
+          "event_ci": [
+            -2.8113055794646498e-05,
+            0.0003315176006137205
+          ],
+          "learner_weighted": 0.00023840993558136742,
+          "learner_ci": [
+            0.0001310615394500666,
+            0.00034217247031913993
+          ]
+        },
+        "auc_level": 0.6588931735864432,
+        "auc_slope": 0.6588931735864432,
+        "log_loss_offset": 0.42889927431110236,
+        "reliability": {
+          "min_5": {
+            "n_learners": 2637,
+            "a": {
+              "pearson": 0.38311890203221166,
+              "spearman": 0.330189418792009,
+              "spearman_brown_pearson": 0.5539927210441509,
+              "spearman_brown_spearman": 0.49645473663723094,
+              "icc_a1": 0.3827730071755144,
+              "icc_a1_spearman_brown": 0.5536310084001073
+            },
+            "d": {
+              "pearson": 0.24014335885068686,
+              "spearman": 0.1709416785880948,
+              "spearman_brown_pearson": 0.38728322356738126,
+              "spearman_brown_spearman": 0.2919730020955679,
+              "icc_a1": 0.2397127458353137,
+              "icc_a1_spearman_brown": 0.38672304796510937
+            }
+          },
+          "min_10": {
+            "n_learners": 1691,
+            "a": {
+              "pearson": 0.3884873455274801,
+              "spearman": 0.32863608662141575,
+              "spearman_brown_pearson": 0.5595835594452545,
+              "spearman_brown_spearman": 0.4946969150252472,
+              "icc_a1": 0.3875973127690796,
+              "icc_a1_spearman_brown": 0.5586596474384822
+            },
+            "d": {
+              "pearson": 0.25122529410049216,
+              "spearman": 0.17599146679709282,
+              "spearman_brown_pearson": 0.4015668405762184,
+              "spearman_brown_spearman": 0.2993073874531075,
+              "icc_a1": 0.25070118989879525,
+              "icc_a1_spearman_brown": 0.4008970198854318
+            }
+          },
+          "min_20": {
+            "n_learners": 801,
+            "a": {
+              "pearson": 0.4117161046075695,
+              "spearman": 0.3497277639235245,
+              "spearman_brown_pearson": 0.5832845616251136,
+              "spearman_brown_spearman": 0.5182197081089902,
+              "icc_a1": 0.4108942566768371,
+              "icc_a1_spearman_brown": 0.5824593228476821
+            },
+            "d": {
+              "pearson": 0.2774524797739562,
+              "spearman": 0.23151925896868317,
+              "spearman_brown_pearson": 0.43438403254428865,
+              "spearman_brown_spearman": 0.3759896685051688,
+              "icc_a1": 0.27563516098587315,
+              "icc_a1_spearman_brown": 0.43215359597464975
+            }
+          }
+        },
+        "auc_change": 0.0,
+        "seconds": 63.8
+      }
+    ],
+    "hlr": {
+      "theta": [
+        5.502652245677867,
+        0.30396015421824274,
+        -1.2028589208447662,
+        -6.343598387376614
+      ],
+      "tau_u_selected": 0.25,
+      "log_loss_population": 0.4665288523373375,
+      "learner_gain": {
+        "n_learners": 4832,
+        "n_events": 87201,
+        "event_weighted": 0.002598486370454242,
+        "event_ci": [
+          0.0007188209925433237,
+          0.004575402046244823
+        ],
+        "learner_weighted": 0.003877623618299452,
+        "learner_ci": [
+          0.003199160727447243,
+          0.004604612020593677
+        ]
+      },
+      "split_half": {
+        "min_10_targets_per_half": {
+          "n_learners": 2058,
+          "spearman": 0.5936543862137518,
+          "spearman_brown_spearman": 0.7450227494107707,
+          "icc_a1": 0.7087889464103749
+        },
+        "min_20_targets_per_half": {
+          "n_learners": 1040,
+          "spearman": 0.6388469827471251,
+          "spearman_brown_spearman": 0.7796298122674697,
+          "icc_a1": 0.7398136676726408
+        },
+        "min_40_targets_per_half": {
+          "n_learners": 385,
+          "spearman": 0.7007502859834466,
+          "spearman_brown_spearman": 0.8240484117610986,
+          "icc_a1": 0.7896583514842205
+        }
+      },
+      "spearman_u_with_learner_level": 0.7785780299117138,
+      "n_learners_u_level": 5499,
+      "spearman_u_with_learner_slope": -0.021883651188405483,
+      "spearman_level_with_slope": -0.0450423671887998
+    },
+    "config_sha256": "20124e7feb2878b8798a98c5f13eeff5e9479bb9fb8de03a3e671cb2af902907",
+    "script_sha256": "e79994fe85c68b5e9300493717ded520e3f9a791f221f62a729246915cfaf242"
+  },
+  "ednet_pop": {
+    "n_train_rows": 1025195,
+    "n_validation_rows": 204203,
+    "variants": [
+      {
+        "variant": "main",
+        "coding": "log",
+        "tau_level": [
+          0.5,
+          1.0
+        ],
+        "tau_d_selected": 0.25,
+        "slope_gain": {
+          "n_learners": 2543,
+          "n_events": 65021,
+          "event_weighted": 0.0021204608721046236,
+          "event_ci": [
+            0.0012655036629733725,
+            0.0030232985696156647
+          ],
+          "learner_weighted": 0.00019478789376087526,
+          "learner_ci": [
+            3.1949087817105965e-05,
+            0.0003721049325274563
+          ]
+        },
+        "level_gain": {
+          "n_learners": 2543,
+          "n_events": 65021,
+          "event_weighted": 0.02015295500833829,
+          "event_ci": [
+            0.014443412979868366,
+            0.026315161168202074
+          ],
+          "learner_weighted": 0.01441377717318077,
+          "learner_ci": [
+            0.01152555297102728,
+            0.01745089744967431
+          ]
+        },
+        "auc_level": 0.8568483282089029,
+        "auc_slope": 0.8586841123180019,
+        "log_loss_offset": 0.4376145861857237,
+        "reliability": {
+          "min_5": {
+            "n_learners": 658,
+            "a": {
+              "pearson": 0.78911101824625,
+              "spearman": 0.7239310908777333,
+              "spearman_brown_pearson": 0.8821263858961246,
+              "spearman_brown_spearman": 0.8398608212456409,
+              "icc_a1": 0.7892877850452737,
+              "icc_a1_spearman_brown": 0.8822368225414366
+            },
+            "d": {
+              "pearson": 0.6129870449004283,
+              "spearman": 0.29466926868463955,
+              "spearman_brown_pearson": 0.7600644367708097,
+              "spearman_brown_spearman": 0.4552039286203467,
+              "icc_a1": 0.6098561724531903,
+              "icc_a1_spearman_brown": 0.7576529914766943
+            }
+          },
+          "min_10": {
+            "n_learners": 429,
+            "a": {
+              "pearson": 0.8440970110489705,
+              "spearman": 0.8071899845427339,
+              "spearman_brown_pearson": 0.915458358200826,
+              "spearman_brown_spearman": 0.8933094931322054,
+              "icc_a1": 0.8443629158916067,
+              "icc_a1_spearman_brown": 0.9156147183575555
+            },
+            "d": {
+              "pearson": 0.6372381759634412,
+              "spearman": 0.3995694155876725,
+              "spearman_brown_pearson": 0.7784306343680939,
+              "spearman_brown_spearman": 0.5709890644043478,
+              "icc_a1": 0.6340150352039174,
+              "icc_a1_spearman_brown": 0.7760210543286652
+            }
+          },
+          "min_20": {
+            "n_learners": 253,
+            "a": {
+              "pearson": 0.8934185628737417,
+              "spearman": 0.8802217410570715,
+              "spearman_brown_pearson": 0.9437095213831146,
+              "spearman_brown_spearman": 0.9362956738945118,
+              "icc_a1": 0.8927040133449003,
+              "icc_a1_spearman_brown": 0.9433107417226427
+            },
+            "d": {
+              "pearson": 0.6826939983507673,
+              "spearman": 0.5329136229512814,
+              "spearman_brown_pearson": 0.8114297656256996,
+              "spearman_brown_spearman": 0.6952950446422098,
+              "icc_a1": 0.679729501958768,
+              "icc_a1_spearman_brown": 0.8093320992054032
+            }
+          }
+        },
+        "auc_change": 0.0018357841090990146,
+        "seconds": 68.6
+      },
+      {
+        "variant": "linear_delay",
+        "coding": "linear",
+        "tau_level": [
+          0.5,
+          1.0
+        ],
+        "tau_d_selected": 0.25,
+        "slope_gain": {
+          "n_learners": 2543,
+          "n_events": 65021,
+          "event_weighted": 0.00114571352038588,
+          "event_ci": [
+            -0.0004889106029615187,
+            0.002468371821233431
+          ],
+          "learner_weighted": 0.00025032160107497854,
+          "learner_ci": [
+            6.194500395282455e-05,
+            0.00048069573947956044
+          ]
+        },
+        "level_gain": {
+          "n_learners": 2543,
+          "n_events": 65021,
+          "event_weighted": 0.02015295500833829,
+          "event_ci": [
+            0.014443412979868366,
+            0.026315161168202074
+          ],
+          "learner_weighted": 0.01441377717318077,
+          "learner_ci": [
+            0.01152555297102728,
+            0.01745089744967431
+          ]
+        },
+        "auc_level": 0.8568483282089029,
+        "auc_slope": 0.8576504546944405,
+        "log_loss_offset": 0.4376145861857237,
+        "reliability": {
+          "min_5": {
+            "n_learners": 658,
+            "a": {
+              "pearson": 0.7891498157331256,
+              "spearman": 0.7239900610781745,
+              "spearman_brown_pearson": 0.8821506268436912,
+              "spearman_brown_spearman": 0.8399005045602117,
+              "icc_a1": 0.7893251976100453,
+              "icc_a1_spearman_brown": 0.8822601935794859
+            },
+            "d": {
+              "pearson": 0.6410875620147719,
+              "spearman": 0.30046869304702795,
+              "spearman_brown_pearson": 0.7812959854838036,
+              "spearman_brown_spearman": 0.46209292796279916,
+              "icc_a1": 0.6401464161106748,
+              "icc_a1_spearman_brown": 0.7805966709102373
+            }
+          },
+          "min_10": {
+            "n_learners": 429,
+            "a": {
+              "pearson": 0.8441717030961674,
+              "spearman": 0.8074076325760742,
+              "spearman_brown_pearson": 0.9155022839564161,
+              "spearman_brown_spearman": 0.8934427608068544,
+              "icc_a1": 0.8444373235162707,
+              "icc_a1_spearman_brown": 0.9156584642371247
+            },
+            "d": {
+              "pearson": 0.666991342949526,
+              "spearman": 0.3755138363049687,
+              "spearman_brown_pearson": 0.8002337213933828,
+              "spearman_brown_spearman": 0.5459979047738385,
+              "icc_a1": 0.6655755002080023,
+              "icc_a1_spearman_brown": 0.7992138454544788
+            }
+          },
+          "min_20": {
+            "n_learners": 253,
+            "a": {
+              "pearson": 0.8934469499078218,
+              "spearman": 0.8801980286061081,
+              "spearman_brown_pearson": 0.9437253575562994,
+              "spearman_brown_spearman": 0.9362822587987141,
+              "icc_a1": 0.892723135106422,
+              "icc_a1_spearman_brown": 0.9433214172195628
+            },
+            "d": {
+              "pearson": 0.7052505882472122,
+              "spearman": 0.49321898003856235,
+              "spearman_brown_pearson": 0.8271518486583523,
+              "spearman_brown_spearman": 0.6606117208955179,
+              "icc_a1": 0.7045189306771313,
+              "icc_a1_spearman_brown": 0.8266484085304427
+            }
+          }
+        },
+        "auc_change": 0.0008021264855375687,
+        "seconds": 67.7
+      },
+      {
+        "variant": "boosted_offset",
+        "coding": "log",
+        "tau_level": [
+          0.25,
+          0.25
+        ],
+        "tau_d_selected": 0.25,
+        "slope_gain": {
+          "n_learners": 2543,
+          "n_events": 65021,
+          "event_weighted": -0.0005162733042082223,
+          "event_ci": [
+            -0.0017060200156326084,
+            0.0005859516640315573
+          ],
+          "learner_weighted": -0.00010525903018924291,
+          "learner_ci": [
+            -0.0002206426612552879,
+            5.154801192309606e-06
+          ]
+        },
+        "level_gain": {
+          "n_learners": 2543,
+          "n_events": 65021,
+          "event_weighted": 0.0033304967003887007,
+          "event_ci": [
+            0.0012315547176900443,
+            0.006585416777909924
+          ],
+          "learner_weighted": 0.0008127300803533492,
+          "learner_ci": [
+            0.0002352376029109673,
+            0.0014177990911974517
+          ]
+        },
+        "auc_level": 0.898787417301723,
+        "auc_slope": 0.898427011554328,
+        "log_loss_offset": 0.3358607306060343,
+        "reliability": {
+          "min_5": {
+            "n_learners": 658,
+            "a": {
+              "pearson": 0.48785923237051404,
+              "spearman": 0.37419715494477024,
+              "spearman_brown_pearson": 0.6557868133710985,
+              "spearman_brown_spearman": 0.5446047586378673,
+              "icc_a1": 0.4874483410891011,
+              "icc_a1_spearman_brown": 0.6554154892292855
+            },
+            "d": {
+              "pearson": 0.417794652527569,
+              "spearman": 0.21904647334086763,
+              "spearman_brown_pearson": 0.5893584826021834,
+              "spearman_brown_spearman": 0.35937345807753834,
+              "icc_a1": 0.4160272510854386,
+              "icc_a1_spearman_brown": 0.58759780331422
+            }
+          },
+          "min_10": {
+            "n_learners": 429,
+            "a": {
+              "pearson": 0.5462986909427511,
+              "spearman": 0.4588275884081144,
+              "spearman_brown_pearson": 0.7065888293673486,
+              "spearman_brown_spearman": 0.6290360726023713,
+              "icc_a1": 0.5462627050028107,
+              "icc_a1_spearman_brown": 0.7065587280032312
+            },
+            "d": {
+              "pearson": 0.4474229750563445,
+              "spearman": 0.2803721598983499,
+              "spearman_brown_pearson": 0.6182338995122382,
+              "spearman_brown_spearman": 0.4379541647025642,
+              "icc_a1": 0.44549069840646505,
+              "icc_a1_spearman_brown": 0.6163868074662563
+            }
+          },
+          "min_20": {
+            "n_learners": 253,
+            "a": {
+              "pearson": 0.6113586564414831,
+              "spearman": 0.5337131771572032,
+              "spearman_brown_pearson": 0.758811396826582,
+              "spearman_brown_spearman": 0.6959752124532975,
+              "icc_a1": 0.6095088728345606,
+              "icc_a1_spearman_brown": 0.7573849179981641
+            },
+            "d": {
+              "pearson": 0.5035038419656098,
+              "spearman": 0.3869375517783597,
+              "spearman_brown_pearson": 0.6697739346077795,
+              "spearman_brown_spearman": 0.5579740072395046,
+              "icc_a1": 0.5017206411817895,
+              "icc_a1_spearman_brown": 0.6681943730718876
+            }
+          }
+        },
+        "auc_change": -0.0003604057473949318,
+        "seconds": 68.5
+      }
+    ],
+    "hlr": {
+      "theta": [
+        5.31711850196152,
+        3.5987765285603297,
+        -2.0376571120433273,
+        -6.742949332823429
+      ],
+      "tau_u_selected": 1.0,
+      "log_loss_population": 0.8182077619710425,
+      "learner_gain": {
+        "n_learners": 2543,
+        "n_events": 65021,
+        "event_weighted": 0.14287537692833455,
+        "event_ci": [
+          0.09854145579220218,
+          0.1817435721567668
+        ],
+        "learner_weighted": 0.20365359769255803,
+        "learner_ci": [
+          0.18442386525213608,
+          0.2228962793798039
+        ]
+      },
+      "split_half": {
+        "min_10_targets_per_half": {
+          "n_learners": 814,
+          "spearman": 0.8830420650973223,
+          "spearman_brown_spearman": 0.9378888357989853,
+          "icc_a1": 0.8919375659856967
+        },
+        "min_20_targets_per_half": {
+          "n_learners": 526,
+          "spearman": 0.922304494702862,
+          "spearman_brown_spearman": 0.9595821028816001,
+          "icc_a1": 0.9268907712453189
+        },
+        "min_40_targets_per_half": {
+          "n_learners": 306,
+          "spearman": 0.9595247209439074,
+          "spearman_brown_spearman": 0.9793443386432015,
+          "icc_a1": 0.9641663893480399
+        }
+      },
+      "spearman_u_with_learner_level": 0.6009927922422297,
+      "n_learners_u_level": 2808,
+      "spearman_u_with_learner_slope": 0.04860647567814403,
+      "spearman_level_with_slope": 0.06069038209282071
+    },
+    "config_sha256": "20124e7feb2878b8798a98c5f13eeff5e9479bb9fb8de03a3e671cb2af902907",
+    "script_sha256": "e79994fe85c68b5e9300493717ded520e3f9a791f221f62a729246915cfaf242"
+  }
+}

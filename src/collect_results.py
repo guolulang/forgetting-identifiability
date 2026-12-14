@@ -112,8 +112,24 @@ def task_r_tables() -> dict[str, pd.DataFrame]:
     return tables
 
 
+def collect_extended() -> None:
+    """Extended simulations and robustness analyses (analysis log entries 19 and 20)."""
+    extended = OUT / "revision_extended_simulation"
+    if extended.exists():
+        for name, target in (("replicates.csv", "extended_simulation_replicates.csv"),
+                             ("summary.csv", "extended_simulation_summary.csv")):
+            (RES / target).write_bytes((extended / name).read_bytes())
+        manifest = json.loads((extended / "manifest.json").read_text())
+        write_json("extended_simulation_manifest.json", {key: manifest[key] for key in ("config_sha256", "script_sha256")})
+    robustness = OUT / "revision_reliability_robustness"
+    if robustness.exists():
+        write_json("reliability_robustness.json",
+                   {path.stem: json.loads(path.read_text()) for path in sorted(robustness.glob("*.json"))})
+
+
 def main() -> None:
     RES.mkdir(exist_ok=True)
+    collect_extended()
     data_summary().to_csv(RES / "data_summary.csv", index=False)
     for name in ("coverage_summary.json", "selection_function.csv"):
         (RES / name).write_bytes((OUT / "coverage" / name).read_bytes())

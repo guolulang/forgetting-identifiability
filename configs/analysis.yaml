@@ -210,3 +210,39 @@ designed_variation_simulation:
   decision_rule:
     sufficient_design: "median rank recovery (learners with >= 10 prior-correct prefix targets) >= 0.5 at sigma_d = 0.5, and detection in at most 1 of 5 replicates at sigma_d = 0"
   limitation: "only the timing of existing reviews is changed; the number of reviews per learner, their order, and later covariates are kept, and learners' responses to the changed schedule are not modelled"
+
+# Added 2026-12-14 in response to anticipated reviewer questions, registered before running.
+# All three analyses are post hoc with respect to the study plan and use training and
+# validation learners only; locked test rows are not read.
+revision_extended_simulation:
+  registered: "2026-12-14, before running"
+  question: "Are the recovery and designed-variation conclusions stable with more replicates, a finer sigma grid, and other short/long delay pairs?"
+  recovery:
+    datasets: [ednet_pop, assistments]
+    sigma_d_grid: [0.0, 0.1, 0.25, 0.5, 0.75, 1.0]
+    replicates: 20
+    seeding: "as wp3_recovery_simulation, so replicates 0-4 reproduce the original run"
+  designed_variation:
+    dataset: ednet_pop
+    designs:
+      - {share: 0.25, days: [1, 30]}
+      - {share: 0.5, days: [1, 30]}
+      - {share: 1.0, days: [1, 30]}
+      - {share: 0.25, days: [1, 14]}
+      - {share: 0.25, days: [1, 60]}
+      - {share: 0.25, days: [7, 30]}
+    sigma_d_grid: [0.0, 0.25, 0.5]
+    replicates: 20
+  added_metric: "pairwise concordance = (1 + Kendall tau-b) / 2 between estimated and true slopes, learners with >= 10 prefix prior-correct targets"
+  decision_rules: "unchanged from wp3_recovery_simulation and designed_variation_simulation, with 'at least 4 of 5' read as 'at least 80% of replicates' and 'at most 1 of 5' as 'at most 20%'"
+
+revision_reliability_and_robustness:
+  registered: "2026-12-14, before running"
+  scope: "retention-scale rows (gap >= 1 day), training learners for fitting and tuning, validation learners for evaluation"
+  datasets: [ednet_pop, assistments, duolingo]
+  reliability: "split-half (odd/even prefix targets) estimates of learner level a_i and learner slope d_i; Pearson and Spearman correlations, Spearman-Brown corrected values, and ICC(A,1) between halves; learners with >= 5 / 10 / 20 prior-correct targets per half"
+  robustness_variants:
+    linear_delay: "learner slope on within-learner centred delay in units of 30 days instead of log(1 + days) (exponential decay on the logit scale)"
+    boosted_offset: "population offset from HistGradientBoostingClassifier on the R3 features (max_iter 300, learning_rate 0.1, early stopping on 10% of training learners) instead of logistic regression"
+    hlr: "half-life regression (Settles & Meeder 2016): p = 2^(-gap / h), log2 h = theta . [1, sqrt(1 + n_correct), sqrt(1 + n_incorrect), item difficulty] + u_i; theta fitted on training learners by log loss; learner offset u_i estimated by MAP from the prefix with prior scale tuned on training learners' suffix over [0, 0.1, 0.25, 0.5, 1]; reports suffix log-loss gain from u_i, split-half reliability of u_i, and Spearman correlation of u_i with learner level a_i"
+  effect_size: "for learner slopes, change in suffix AUC and log loss (learner-weighted), validation learners"
