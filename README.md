@@ -89,7 +89,7 @@ The scripts use short internal labels. Their counterparts in the paper are:
 | WP3, `wp3_recovery_simulation.py` | recovery simulation (Section 3.7, RQ4) |
 | `designed_variation_simulation.py` | designed variation in review timing (Section 3.7) |
 | `revision_reliability_robustness.py`, variants `linear_delay`, `boosted_offset`, `hlr` | robustness analyses (Sections 3.6 and 4.5) |
-| `revision_extended_simulation.py`, `kind` = `recovery` / `design` | simulations reported in Tables 6 and 7 and Figs. 5 and 6 |
+| `revision_extended_simulation.py`, `kind` = `recovery` / `design` | recovery and designed-variation simulations (Section 4.6) |
 | `ednet_pop` | EdNet random sample (12.5% of learner files) |
 | `ednet` | EdNet legacy cohort (at least 50 interactions) |
 | prefix / suffix | each learner's earlier and later repeat targets |
